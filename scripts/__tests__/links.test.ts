@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, test } from "node:test";
 
-import { classify, decodeAttribute, htmlFacts } from "../links";
+import { NAV } from "@/data/nav";
+
+import { checkOut, classify, decodeAttribute, htmlFacts } from "../links";
 
 describe("HTML facts", () => {
     test("href and src of link elements, quoted or not, decoded", () => {
@@ -78,5 +83,35 @@ describe("link kinds", () => {
         assert.deepEqual(classify("mailto:a@b.c", "/"), { kind: "other" });
         assert.deepEqual(classify("data:image/png;base64,AA", "/"), { kind: "other" });
         assert.deepEqual(classify("ftp://x.y/", "/"), { kind: "other" });
+    });
+});
+
+/**
+ * Writes a two-page export: a home that holds the given links and a release page.
+ *
+ * @param links - Values of the href attributes of the home
+ * @returns The export folder
+ */
+function exportOf(links: string[]): string {
+    const out = mkdtempSync(join(tmpdir(), "links-"));
+    mkdirSync(join(out, "v6", "changelog", "6.4.0"), { recursive: true });
+    writeFileSync(join(out, "v6", "changelog", "6.4.0", "index.html"), "<p>release</p>");
+    writeFileSync(join(out, "index.html"), links.map((link) => `<a href="${link}">x</a>`).join(""));
+    return out;
+}
+
+describe("trailing slash", () => {
+    test("a link to a page folder without its slash is reported", () => {
+        const out = exportOf(["/v6/changelog/6.4.0"]);
+        const { problems } = checkOut(out, [], NAV);
+        assert.deepEqual(
+            problems.map((problem) => problem.rule),
+            ["slash"],
+        );
+    });
+
+    test("the same link with its slash and a link to an index file are accepted", () => {
+        const out = exportOf(["/v6/changelog/6.4.0/", "/index.html"]);
+        assert.deepEqual(checkOut(out, [], NAV).problems, []);
     });
 });

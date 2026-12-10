@@ -213,9 +213,9 @@ function sitePath(file: string): string {
 }
 
 /**
- * Checks every link of the export (served files, fragment ids, allowed external URLs) and every
- * search result of out/search/*.json. A link into a version that is not published yet is counted,
- * not reported, until that version lands.
+ * Checks every link of the export (served files, trailing slash of the page paths, fragment ids,
+ * allowed external URLs) and every search result of out/search/*.json. A link into a version that
+ * is not published yet is counted, not reported, until that version lands.
  *
  * @param out - Export folder
  * @param allowed - External prefixes and URLs that may appear
@@ -261,6 +261,8 @@ export function checkOut(
         }
         if (!target) {
             problems.push({ file: where, rule: "missing", message: `no file for ${parsed.path}` });
+        } else if (!/(\/|\.html)$/.test(parsed.path) && target.endsWith("/index.html")) {
+            problems.push({ file: where, rule: "slash", message: `no slash on ${parsed.path}` });
         } else if (parsed.fragment && !factsOf(target).ids.has(parsed.fragment)) {
             problems.push({
                 file: where,
