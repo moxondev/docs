@@ -13,8 +13,8 @@
         "article": "{title}, dans la documentation de l'API moxon {version}.",
         "pricing": "Limites de requêtes et offres de l'API moxon {version}, gratuite pour commencer.",
         "playground": "Essayez chaque endpoint de l'API moxon {version} depuis votre navigateur, avec le code généré.",
-        "changelog": "Historique des versions de l'API moxon {version}, avec les changements de chaque version.",
-        "release": "Ce qui change dans la version {release} de l'API moxon, côté API et côté documentation."
+        "changelog": "Historique des versions de l'API moxon {version} : ce que chaque version a ajouté, corrigé ou modifié dans l'API et dans sa documentation.",
+        "release": "Ce qui change dans la version {release} de l'API moxon : ce qui a été ajouté, corrigé ou modifié dans l'API, et mis à jour dans sa documentation."
     },
     "notFound": {
         "title": "Page non trouvée",

@@ -13,8 +13,8 @@
         "article": "{title}, in the documentation of the moxon API {version}.",
         "pricing": "Request limits and plans of the moxon API {version}, free to get started.",
         "playground": "Try every endpoint of the moxon API {version} from your browser, with the generated code.",
-        "changelog": "Release history of the moxon API {version}, with the changes of each release.",
-        "release": "What changed in release {release} of the moxon API, for the API and for the documentation."
+        "changelog": "Release history of the moxon API {version}: what each release added, fixed or changed in the API and in its documentation.",
+        "release": "What changed in release {release} of the moxon API: what was added, fixed or changed in the API, and what was updated in its documentation."
     },
     "notFound": {
         "title": "Page not found",
