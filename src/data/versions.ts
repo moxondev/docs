@@ -47,14 +47,14 @@ export const VERSIONS: VersionDef[] = [
 ];
 
 /**
- * Tells whether a search engine may list the pages of a version: every version but the retired
- * ones, which the API no longer serves and which would only compete with the current pages.
+ * Tells whether a search engine may list the pages of a version: the latest one only, since the
+ * older majors repeat its pages almost word for word and would only compete with them.
  *
  * @param version - Version of the page
- * @returns False for a retired version, true otherwise
+ * @returns True for the latest version, false for the previous, legacy and retired ones
  */
 export function isIndexed(version: Version): boolean {
-    return VERSIONS.find((def) => def.id === version)?.status !== "retired";
+    return VERSIONS.find((def) => def.id === version)?.status === "latest";
 }
 
 // The latest major (VERSIONS is newest first), used by the home, the 404 page and the redirects
