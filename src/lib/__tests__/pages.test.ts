@@ -175,10 +175,7 @@ describe("page metadata", () => {
             { version: LATEST, id: "changelog", page: changelog },
             metaOf("en"),
         );
-        assert.equal(
-            history.description,
-            `Release history of the moxon API ${LATEST}, with the changes of each release.`,
-        );
+        assert.equal(history.description, metaOf("en")("kinds.changelog", { version: LATEST }));
         const release = await getPage(LATEST, RELEASE_ID);
         assert.ok(release);
         const notes = pageMetadata(
