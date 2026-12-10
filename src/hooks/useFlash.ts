@@ -55,8 +55,8 @@ export function splitHref(href: string): FlashTarget {
 }
 
 /**
- * Tells whether two paths name the same page, ignoring the trailing slash (dotted release pages
- * lose it in dev), the query and the fragment.
+ * Tells whether two paths name the same page, ignoring the trailing slash (a URL typed by hand
+ * may lack it), the query and the fragment.
  *
  * @param a - Pathname, possibly with a query or a fragment
  * @param b - Pathname to compare with a, in the same forms
