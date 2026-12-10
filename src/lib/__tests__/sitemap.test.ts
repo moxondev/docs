@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 
 import { NAV } from "@/data/nav";
@@ -115,5 +116,11 @@ describe("retired sitemap", () => {
         assert.ok(xml.endsWith("</urlset>\n"));
         assert.equal(xml.match(/<loc>/g)?.length, entries.length);
         assert.equal(xml.match(/<lastmod>/g)?.length, entries.length);
+    });
+
+    test("robots.txt names the sitemap and the retired one", () => {
+        const robots = readFileSync("public/robots.txt", "utf8");
+        assert.ok(robots.includes("Sitemap: https://moxon.dev/sitemap.xml\n"));
+        assert.ok(robots.includes("Sitemap: https://moxon.dev/sitemap-retired.xml\n"));
     });
 });
