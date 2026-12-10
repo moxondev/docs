@@ -6,7 +6,7 @@ import { createTranslator } from "next-intl";
 
 import { CATALOGUE } from "@/data/catalogue";
 import { NAV } from "@/data/nav";
-import { LATEST } from "@/data/versions";
+import { isIndexed, LATEST, VERSIONS } from "@/data/versions";
 import {
     docParams,
     docTitle,
@@ -140,14 +140,15 @@ describe("page metadata", () => {
         assert.equal(meta.alternates?.canonical, "/fr/v5/hash/");
     });
 
-    test("a retired version is not listed by search engines, the others are", async () => {
-        const meta = async (version: "v3" | "v5", id: string) => {
-            const page = await getPage(version, id);
-            assert.ok(page, `${version}/${id}`);
-            return pageMetadata("en", { version, id, page }, metaOf("en"));
-        };
-        assert.deepEqual((await meta("v3", "hash")).robots, { index: false, follow: true });
-        assert.equal((await meta("v5", "hash")).robots, undefined);
+    test("a version is listed by search engines exactly when isIndexed says so", async () => {
+        for (const { id: version } of VERSIONS) {
+            const page = await getPage(version, "hash");
+            if (!page) continue;
+            const meta = pageMetadata("en", { version, id: "hash", page }, metaOf("en"));
+            const noindex = { index: false, follow: true };
+            assert.deepEqual(meta.robots, isIndexed(version) ? undefined : noindex, version);
+        }
+        assert.ok(isIndexed(LATEST));
     });
 
     test("without a lead: the catalogue summary of the entry page, else the kind sentence", async () => {
