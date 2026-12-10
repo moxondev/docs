@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Asymmetric", fr: "Asymmetric" },
     lead: {
-        en: "The `/asymmetric` endpoint performs RSA asymmetric key generation, encryption, and decryption.",
-        fr: "L'endpoint `/asymmetric` effectue la génération de clés RSA asymétriques, le chiffrement et le déchiffrement.",
+        en: "The `/asymmetric` endpoint generates RSA key pairs in PEM (2048 or 4096 bits), encrypts text to base64 and decrypts it, with OAEP (SHA-256 or SHA-1).",
+        fr: "L'endpoint `/asymmetric` génère des paires de clés RSA en PEM (2048 ou 4096 bits), chiffre du texte en base64 et le déchiffre, avec OAEP (SHA-256 ou SHA-1).",
     },
-    updated: "2026-11-14",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

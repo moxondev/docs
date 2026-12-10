@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Text Comparison", fr: "Comparaison de textes" },
     lead: {
-        en: "The `/diff` endpoint compares two texts and returns an ordered list of changes, line by line or word by word.",
-        fr: "L'endpoint `/diff` compare deux textes et retourne une liste ordonnée des changements, ligne par ligne ou mot par mot.",
+        en: "The `/diff` endpoint compares two texts line by line or word by word and returns an ordered list of `equal`, `add` and `del` changes, with added and removed counts.",
+        fr: "L'endpoint `/diff` compare deux textes par ligne ou par mot et retourne les changements ordonnés (`equal`, `add`, `del`) avec les totaux d'ajouts et de suppressions.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

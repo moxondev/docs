@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Text", fr: "Texte" },
     lead: {
-        en: "The `/text` endpoint provides text manipulation and generation utilities.",
-        fr: "L'endpoint `/text` fournit des utilitaires de manipulation et de génération de texte.",
+        en: "The `/text` endpoint has four methods: `stats` (statistics), `slug` (URL slug), `lorem` (Lorem Ipsum) and `number` (number in words, in English or French).",
+        fr: "L'endpoint `/text` a quatre méthodes : `stats` (statistiques), `slug` (slug d'URL), `lorem` (Lorem Ipsum) et `number` (nombre en lettres, en anglais ou en français).",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

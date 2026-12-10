@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Validate", fr: "Validation" },
     lead: {
-        en: "The `/validate` endpoint validates various data formats.",
-        fr: "L'endpoint `/validate` valide différents formats de données.",
+        en: "The `/validate` endpoint checks a `value` against a `type`: `luhn` for card numbers, `iban` or `email`. It returns a `valid` boolean, plus the `country` of an IBAN.",
+        fr: "L'endpoint `/validate` vérifie une `value` selon son `type` : `luhn` pour les numéros de carte, `iban` ou `email`. Il retourne un booléen `valid`, et le `country` d'un IBAN.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

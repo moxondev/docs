@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Placeholder", fr: "Placeholder" },
     lead: {
-        en: "The `/placeholder` endpoint generates SVG placeholders: simple images or animated skeleton loaders.",
-        fr: "L'endpoint `/placeholder` génère des placeholders SVG : images simples ou squelettes de chargement animés.",
+        en: "The `/placeholder` endpoint generates an SVG: an `image` with text, or a `skeleton` loader with rows and an optional avatar. Colors use the hex format.",
+        fr: "L'endpoint `/placeholder` génère un SVG : une `image` avec du texte, ou un `skeleton` de chargement avec des lignes et un avatar optionnel. Couleurs au format hex.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

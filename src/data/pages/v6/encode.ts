@@ -25,10 +25,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Encode", fr: "Encodage" },
     lead: {
-        en: "The `/encode` endpoint encodes or decodes text in various formats.",
-        fr: "L'endpoint `/encode` encode ou décode du texte dans différents formats.",
+        en: "The `/encode` endpoint encodes or decodes `text` with a `method`: Base64, URL, Morse, ROT13, Caesar (with `shift`) or 8-bit binary. It returns the `result`.",
+        fr: "L'endpoint `/encode` encode ou décode un `text` selon une `method` : Base64, URL, Morse, ROT13, César (avec `shift`) ou binaire 8 bits. Il retourne le `result`.",
     },
-    updated: "2026-11-16",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

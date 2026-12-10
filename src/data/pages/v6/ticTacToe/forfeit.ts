@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Tic-Tac-Toe Forfeit", fr: "Tic-Tac-Toe Forfait" },
     lead: {
-        en: "The `/tic-tac-toe/forfeit` endpoint forfeits (abandons) a game.",
-        fr: "L'endpoint `/tic-tac-toe/forfeit` permet d'abandonner une partie (forfait).",
+        en: "The `/tic-tac-toe/forfeit` endpoint abandons a game and deletes it. It takes `game`, `username` and `session` in a JSON body and returns the `winner` and `loser`.",
+        fr: "L'endpoint `/tic-tac-toe/forfeit` abandonne une partie et la supprime. Il prend `game`, `username` et `session` dans un body JSON et retourne le `winner` et le `loser`.",
     },
-    updated: "2026-11-14",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

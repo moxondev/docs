@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Chat Clear", fr: "Chat Effacer" },
     lead: {
-        en: "The `/chat/clear` endpoint clears all messages from a private chat.",
-        fr: "L'endpoint `/chat/clear` efface tous les messages d'un chat privé.",
+        en: "The `/chat/clear` endpoint clears all messages from a private chat. It takes `token`, `username` and `session` in a JSON body and returns a confirmation `message`.",
+        fr: "L'endpoint `/chat/clear` efface tous les messages d'un chat privé. Il prend `token`, `username` et `session` dans un body JSON et retourne un `message` de confirmation.",
     },
-    updated: "2026-11-14",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "API Information", fr: "Informations sur l'API" },
     lead: {
-        en: "The `/infos` endpoint provides general information about the [API](https://api.moxon.dev). This endpoint does not require any options.",
-        fr: "L'endpoint `/infos` fournit des informations générales sur l'[API](https://api.moxon.dev). Cet endpoint ne nécessite aucune option.",
+        en: "The `/infos` endpoint returns the endpoint count, the latest [API](https://api.moxon.dev) version and, when set, the documentation URL, GitHub repository and creation date.",
+        fr: "L'endpoint `/infos` retourne le nombre d'endpoints, la dernière version de l'[API](https://api.moxon.dev) et, si définis, l'URL de documentation, le dépôt GitHub et la date de création.",
     },
-    updated: "2026-11-15",
+    updated: "2026-12-10",
     operations: [{ id: "default", method: "get", path: "/infos", try: true, params: [] }],
     sections: [
         { id: "", blocks: [{ type: "endpoint", op: "default" }] },

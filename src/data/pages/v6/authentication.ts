@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "article",
     title: { en: "Authentication", fr: "Authentification" },
     lead: {
-        en: "The moxon API uses Bearer token authentication to identify users with premium plans.",
-        fr: "L'API moxon utilise l'authentification par token Bearer pour identifier les utilisateurs avec des plans premium.",
+        en: "The moxon API identifies your plan from a Bearer token in the `Authorization` header. `GET /auth` returns the tier and limits, and no token means the Free tier.",
+        fr: "L'API moxon identifie votre plan par un token Bearer (en-tête `Authorization`). `GET /auth` retourne le tier et les limites. Sans token, c'est l'offre Gratuit.",
     },
-    updated: "2026-11-14",
+    updated: "2026-12-10",
     sections: [
         { id: "", blocks: [] },
         {

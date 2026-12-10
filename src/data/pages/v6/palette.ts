@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Palette", fr: "Palette" },
     lead: {
-        en: "The `/palette` endpoint generates a harmonious color palette from a base HEX color.",
-        fr: "L'endpoint `/palette` génère une palette de couleurs harmonieuse à partir d'une couleur HEX.",
+        en: "The `/palette` endpoint generates a harmonious color palette from a base HEX color and a type such as `triadic`. Each color is returned in HEX, RGB and HSL.",
+        fr: "L'endpoint `/palette` génère une palette harmonieuse à partir d'une couleur HEX et d'un type comme `triadic`. Chaque couleur est retournée en HEX, RGB et HSL.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

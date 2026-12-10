@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Dice", fr: "Dés" },
     lead: {
-        en: "The `/dice` endpoint rolls dice using RPG notation (NdX or NdX+M).",
-        fr: "L'endpoint `/dice` lance des dés en notation RPG (NdX ou NdX+M).",
+        en: "The `/dice` endpoint rolls 1 to 100 dice with 2 to 1000 sides from the `roll` parameter in RPG notation (NdX or NdX+M). It returns each result and the total.",
+        fr: "L'endpoint `/dice` lance de 1 à 100 dés de 2 à 1000 faces d'après le paramètre `roll` en notation RPG (NdX ou NdX+M). Il retourne chaque résultat et le total.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

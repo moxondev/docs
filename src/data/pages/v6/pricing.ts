@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "pricing",
     title: { en: "Pricing", fr: "Tarification" },
     lead: {
-        en: "The moxon API is free and allows a maximum of **2,000 requests per hour**.",
-        fr: "L'API moxon est gratuite et permet un maximum de **2 000 requêtes par heure**.",
+        en: "The API is free up to **2,000 requests per hour**. The paid Advanced, Pro and Business plans raise the limit up to 10,000 requests per hour with a token.",
+        fr: "L'API est gratuite jusqu'à **2 000 requêtes par heure**. Les offres payantes Advanced, Pro et Business montent jusqu'à 10 000 requêtes par heure avec un token.",
     },
-    updated: "2026-09-22",
+    updated: "2026-12-10",
     sections: [
         {
             id: "",

@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Base Conversion", fr: "Conversion de base" },
     lead: {
-        en: "The `/base` endpoint converts a number from one numeric base to another, anywhere between base 2 and base 36.",
-        fr: "L'endpoint `/base` convertit un nombre d'une base numérique vers une autre, entre la base 2 et la base 36.",
+        en: "The `/base` endpoint converts an integer from one base to another, between 2 and 36, with arbitrary precision. By default, from base 10 to base 16.",
+        fr: "L'endpoint `/base` convertit un entier d'une base à une autre, entre 2 et 36, avec une précision arbitraire. Par défaut, de la base 10 vers la base 16.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

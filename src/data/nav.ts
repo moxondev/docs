@@ -1199,13 +1199,13 @@ export const NAV: Nav = {
             title: { en: "Asymmetric", fr: "Asymmetric" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-11-14",
+            updated: "2026-12-10",
         },
         authentication: {
             title: { en: "Authentication", fr: "Authentification" },
             kind: "article",
             methods: [],
-            updated: "2026-11-14",
+            updated: "2026-12-10",
         },
         avatar: {
             title: { en: "Avatar Generation", fr: "Génération d'avatars" },
@@ -1229,7 +1229,7 @@ export const NAV: Nav = {
             title: { en: "Base Conversion", fr: "Conversion de base" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         captcha: {
             title: { en: "Captcha Generation", fr: "Génération de captcha" },
@@ -1321,7 +1321,7 @@ export const NAV: Nav = {
             title: { en: "Chat Clear", fr: "Chat Effacer" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-11-14",
+            updated: "2026-12-10",
         },
         "chat/messages": {
             title: { en: "Chat Messages", fr: "Chat Messages" },
@@ -1369,13 +1369,13 @@ export const NAV: Nav = {
             title: { en: "Dice", fr: "Dés" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         diff: {
             title: { en: "Text Comparison", fr: "Comparaison de textes" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         domain: {
             title: { en: "Domain Name Generation", fr: "Génération de nom de domaine" },
@@ -1387,7 +1387,7 @@ export const NAV: Nav = {
             title: { en: "Encode", fr: "Encodage" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-11-16",
+            updated: "2026-12-10",
         },
         evaluate: {
             title: { en: "Evaluate", fr: "Evaluate" },
@@ -1430,7 +1430,7 @@ export const NAV: Nav = {
             title: { en: "API Information", fr: "Informations sur l'API" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-11-15",
+            updated: "2026-12-10",
         },
         instance: {
             title: { en: "Instance", fr: "Instance" },
@@ -1479,7 +1479,7 @@ export const NAV: Nav = {
             title: { en: "Palette", fr: "Palette" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         password: {
             title: { en: "Password Generation", fr: "Génération de mots de passe" },
@@ -1500,7 +1500,7 @@ export const NAV: Nav = {
             title: { en: "Placeholder", fr: "Placeholder" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         playground: {
             title: { en: "API Playground", fr: "Playground API" },
@@ -1524,7 +1524,7 @@ export const NAV: Nav = {
             title: { en: "Pricing", fr: "Tarification" },
             kind: "pricing",
             methods: [],
-            updated: "2026-09-22",
+            updated: "2026-12-10",
         },
         qrcode: {
             title: { en: "QR Code Generation", fr: "Génération de QR Code" },
@@ -1548,25 +1548,25 @@ export const NAV: Nav = {
             title: { en: "Semantic Versioning", fr: "Versions sémantiques" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         statistics: {
             title: { en: "Statistics", fr: "Statistiques" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         symmetric: {
             title: { en: "Symmetric", fr: "Symmetric" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         text: {
             title: { en: "Text", fr: "Texte" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
         "tic-tac-toe": {
             title: { en: "Online Tic-Tac-Toe", fr: "Morpion en ligne" },
@@ -1584,7 +1584,7 @@ export const NAV: Nav = {
             title: { en: "Tic-Tac-Toe Forfeit", fr: "Tic-Tac-Toe Forfait" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-11-14",
+            updated: "2026-12-10",
         },
         "tic-tac-toe/list": {
             title: { en: "Tic-Tac-Toe List", fr: "Liste des morpions" },
@@ -1632,7 +1632,7 @@ export const NAV: Nav = {
             title: { en: "Validate", fr: "Validation" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-10",
         },
     },
 };

@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Semantic Versioning", fr: "Versions sémantiques" },
     lead: {
-        en: "The `/semver` endpoint parses, bumps, and compares semantic versions following the semver.org specification.",
-        fr: "L'endpoint `/semver` analyse, incrémente et compare des versions sémantiques selon la spécification semver.org.",
+        en: "The `/semver` endpoint parses a version like `1.2.3-beta.1+build.42` into its parts, bumps `major`, `minor` or `patch`, or compares two versions by semver precedence.",
+        fr: "L'endpoint `/semver` décompose une version comme `1.2.3-beta.1+build.42`, incrémente `major`, `minor` ou `patch`, ou compare deux versions selon la précédence semver.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

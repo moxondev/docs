@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Symmetric", fr: "Symmetric" },
     lead: {
-        en: "The `/symmetric` endpoint encrypts and decrypts text using AES symmetric encryption.",
-        fr: "L'endpoint `/symmetric` chiffre et déchiffre du texte par chiffrement symétrique AES.",
+        en: "The `/symmetric` endpoint encrypts text to a base64 blob and decrypts it, with AES-256-GCM (default), AES-256-CBC or AES-128-GCM, deriving the key with scrypt.",
+        fr: "L'endpoint `/symmetric` chiffre du texte en blob base64 et le déchiffre, avec AES-256-GCM (défaut), AES-256-CBC ou AES-128-GCM, en dérivant la clé avec scrypt.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",

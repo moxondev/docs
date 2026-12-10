@@ -6,10 +6,10 @@ export const page: Page = {
     kind: "endpoint",
     title: { en: "Statistics", fr: "Statistiques" },
     lead: {
-        en: "The `/statistics` endpoint calculates descriptive statistics on a list of numbers.",
-        fr: "L'endpoint `/statistics` calcule des statistiques descriptives sur une liste de nombres.",
+        en: "The `/statistics` endpoint computes the mean, median, mode, range, variance and standard deviation of up to 1000 comma-separated numbers.",
+        fr: "L'endpoint `/statistics` calcule la moyenne, la médiane, le mode, l'étendue, la variance et l'écart-type de 1000 nombres au plus séparés par des virgules.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-10",
     operations: [
         {
             id: "default",
