@@ -151,6 +151,19 @@ describe("page metadata", () => {
         assert.ok(isIndexed(LATEST));
     });
 
+    test("every page of the latest version has a description of 110 to 160 characters", async () => {
+        for (const lang of ["en", "fr"] as const) {
+            for (const id of Object.keys(NAV[LATEST])) {
+                const page = await getPage(LATEST, id);
+                assert.ok(page, id);
+                const meta = pageMetadata(lang, { version: LATEST, id, page }, metaOf(lang));
+                const text = String(meta.description);
+                const fits = text.length >= 110 && text.length <= 160;
+                assert.ok(fits, `${lang} ${LATEST}/${id}: ${text.length} characters`);
+            }
+        }
+    });
+
     test("without a lead: the catalogue summary of the entry page, else the kind sentence", async () => {
         const summary = CATALOGUE.find((item) => item.slug === "hash")?.summary.en;
         const entry = pageMetadata(
