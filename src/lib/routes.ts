@@ -61,7 +61,7 @@ export function hasPage(nav: PageIndex, version: Version, slug: string): boolean
 
 /**
  * Splits a pathname into its segments, dropping the query, the fragment and empty segments, so
- * every caller is trailing-slash agnostic (dotted release pages lose their slash in dev).
+ * every caller is trailing-slash agnostic (a URL typed by hand may lack its slash).
  *
  * @param path - Pathname, possibly with a query or a fragment
  * @returns The non-empty segments in order
