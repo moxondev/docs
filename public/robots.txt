@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://moxon.dev/sitemap.xml
+Sitemap: https://moxon.dev/sitemap-retired.xml
