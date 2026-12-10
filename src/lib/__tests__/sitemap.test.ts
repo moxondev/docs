@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 
 import { NAV } from "@/data/nav";
 import { isIndexed, LATEST, VERSIONS } from "@/data/versions";
-import { sitemapEntries } from "@/lib/sitemap";
+import { RETIRED_MODIFIED, retiredEntries, retiredSitemap, sitemapEntries } from "@/lib/sitemap";
 import type { Nav } from "@/types/nav";
 
 // A release page of the latest version, the shape of a dotted page id
@@ -70,5 +70,50 @@ describe("sitemap entries", () => {
         ) as Nav;
         const only = sitemapEntries(small);
         assert.equal(only.length, 2 + 2 * Object.keys(NAV[LATEST]).length);
+    });
+});
+
+describe("retired sitemap", () => {
+    const entries = retiredEntries(NAV);
+    const pages = VERSIONS.filter((v) => !isIndexed(v.id)).reduce(
+        (sum, v) => sum + Object.keys(NAV[v.id] ?? {}).length,
+        0,
+    );
+
+    test("one entry per page and language of the versions that carry a noindex", () => {
+        assert.ok(pages > 0);
+        assert.equal(entries.length, 2 * pages);
+        for (const { id } of VERSIONS.filter((v) => !isIndexed(v.id))) {
+            assert.ok(
+                entries.some((entry) => entry.url.includes(`/${id}/`)),
+                id,
+            );
+        }
+    });
+
+    test("it lists nothing of the latest version and nothing of the main sitemap", () => {
+        const listed = new Set(sitemapEntries(NAV).map((entry) => entry.url));
+        for (const entry of entries) {
+            assert.ok(!entry.url.includes(`/${LATEST}/`), entry.url);
+            assert.ok(!listed.has(entry.url), entry.url);
+        }
+    });
+
+    test("every URL is absolute, unique and ends with a slash, with the day of the noindex", () => {
+        const urls = entries.map((entry) => entry.url);
+        assert.equal(new Set(urls).size, urls.length);
+        for (const entry of entries) {
+            assert.match(entry.url, /^https:\/\/moxon\.dev\/(?:fr\/)?v\d+\/(?:.*\/)?$/);
+            assert.equal(entry.lastModified, RETIRED_MODIFIED);
+        }
+        assert.match(RETIRED_MODIFIED, /^\d{4}-\d{2}-\d{2}$/);
+    });
+
+    test("the XML holds one url element per entry", () => {
+        const xml = retiredSitemap(NAV);
+        assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns='));
+        assert.ok(xml.endsWith("</urlset>\n"));
+        assert.equal(xml.match(/<loc>/g)?.length, entries.length);
+        assert.equal(xml.match(/<lastmod>/g)?.length, entries.length);
     });
 });

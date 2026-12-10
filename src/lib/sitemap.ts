@@ -75,3 +75,50 @@ export function sitemapEntries(nav: Nav): MetadataRoute.Sitemap {
     }
     return entries;
 }
+
+// Day the older versions got their noindex, the lastmod that asks a crawler to fetch them again
+export const RETIRED_MODIFIED = "2026-12-10";
+
+/**
+ * Lists the pages of the versions that carry a noindex, in both languages, each with the day the
+ * noindex was added. The retired sitemap offers them to the crawlers for a while, so that the
+ * pages are fetched again and leave the index sooner; delete it once they are gone.
+ *
+ * @param nav - Navigation index of the published pages (the generated NAV module)
+ * @returns One entry per page and language, versions oldest first, pages by id
+ */
+export function retiredEntries(nav: Nav): { url: string; lastModified: string }[] {
+    const entries: { url: string; lastModified: string }[] = [];
+    for (const { id: version } of [...VERSIONS].reverse()) {
+        if (isIndexed(version)) continue;
+        for (const id of Object.keys(nav[version] ?? {})) {
+            for (const lang of LANGS) {
+                entries.push({
+                    url: absoluteUrl(href(lang, version, id)),
+                    lastModified: RETIRED_MODIFIED,
+                });
+            }
+        }
+    }
+    return entries;
+}
+
+/**
+ * Writes the retired sitemap as XML: a url element with its loc and lastmod per page, no
+ * alternates since a noindex page needs none.
+ *
+ * @param nav - Navigation index of the published pages (the generated NAV module)
+ * @returns The XML document, ending with a line break
+ */
+export function retiredSitemap(nav: Nav): string {
+    const urls = retiredEntries(nav).map(
+        (entry) => `<url><loc>${entry.url}</loc><lastmod>${entry.lastModified}</lastmod></url>`,
+    );
+    return [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...urls,
+        "</urlset>",
+        "",
+    ].join("\n");
+}
