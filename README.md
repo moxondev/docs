@@ -79,7 +79,7 @@ Three modules are generated and never edited by hand: `src/data/pages/registry.t
 
 The site is a static export, so there is no middleware and no `[locale]` segment. Two root layouts do the job: `src/app/(site)/` serves English without a prefix and `src/app/(fr)/fr/` serves French under a static `fr` folder, both rendering the same `Shell`. Documentation pages are `[version]/[[...slug]]` under each of them, with `dynamicParams = false`: a page that is not in the registry is a 404. With `trailingSlash`, a page is `/v6/hash/` in English and `/fr/v6/hash/` in French; the home pages are `/` and `/fr/`.
 
-A page id is the path after the version (`hash`, `captcha/verify`, `changelog/6.1.0`, and `index` for the version home). The first segment of a page id may not be `en`, `fr` or a version id such as `v6`: the redirects and the `ref:` links would read it as a language or a version, and `scripts/pages.ts --check` refuses it (`encode` is fine, only a whole segment counts). Release pages have a dotted last segment, which `next dev` redirects to the slashless form while the export serves a folder, so route helpers ignore the trailing slash.
+A page id is the path after the version (`hash`, `captcha/verify`, `changelog/6.1.0`, and `index` for the version home). The first segment of a page id may not be `en`, `fr` or a version id such as `v6`: the redirects and the `ref:` links would read it as a language or a version, and `scripts/pages.ts --check` refuses it (`encode` is fine, only a whole segment counts). Release pages have a dotted last segment, whose slash `next/link` would drop: `skipTrailingSlashRedirect` in `next.config.ts` keeps it, and the route helpers ignore the trailing slash all the same, for a URL typed by hand.
 
 ### Old URLs and the 404
 
