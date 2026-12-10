@@ -39,7 +39,7 @@ Scripts that are run directly with `npx tsx`:
 | --------------------------------------------- | -------------------------------------------------------------------------- |
 | `tsx scripts/pages.ts [--check]`              | Write, or verify, the generated modules and run the content checks         |
 | `tsx scripts/links.ts --routes`               | Every legacy URL maps to a page and every route is present                 |
-| `tsx scripts/links.ts --out`                  | Every link, anchor and search result of the export resolves, after a build |
+| `tsx scripts/links.ts --out`                  | Every link, anchor and search result of the build resolves, slash included |
 | `tsx scripts/newversion.ts v7 v6 [--dry-run]` | Create the page modules of a new version from the previous one             |
 
 ## Structure
