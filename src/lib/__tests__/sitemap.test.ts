@@ -41,12 +41,13 @@ describe("sitemap entries", () => {
         }
     });
 
-    test("a retired version is left out, since its pages carry a noindex", () => {
-        const retired = VERSIONS.filter((v) => !isIndexed(v.id));
-        assert.ok(retired.length > 0);
-        for (const { id } of retired) {
+    test("only the latest version is listed, the older ones carry a noindex", () => {
+        const older = VERSIONS.filter((v) => v.id !== LATEST);
+        assert.ok(older.length > 0);
+        for (const { id } of older) {
             assert.ok(!entries.some((entry) => entry.url.includes(`/${id}/`)), id);
         }
+        assert.ok(entries.some((entry) => entry.url.includes(`/${LATEST}/`)));
     });
 
     test("a page gives its date, and a dotted release keeps its slash", () => {

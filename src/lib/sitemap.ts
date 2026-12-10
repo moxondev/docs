@@ -50,9 +50,9 @@ function latestUpdate(nav: Nav): string | undefined {
 }
 
 /**
- * Lists the pages of the sitemap: the two homes, then every documentation page of every version
- * in both languages, except the retired versions, which carry a noindex. Legacy URLs are not
- * listed, they are redirect files.
+ * Lists the pages of the sitemap: the two homes, then every documentation page of the versions
+ * that a search engine may list (the latest) in both languages; the other versions carry a
+ * noindex and stay out. Legacy URLs are not listed, they are redirect files.
  *
  * @param nav - Navigation index of the published pages (the generated NAV module)
  * @returns The entries in a stable order: homes, then versions newest first, pages by id

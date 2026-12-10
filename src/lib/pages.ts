@@ -117,7 +117,7 @@ export function docTitle(version: Version, title: string, t: MetaTranslate): str
 /**
  * Builds the metadata of a documentation page: title, description chain (lead, catalogue
  * summary of an endpoint page, per-kind sentence), canonical path and alternates, and the rule that
- * keeps a retired version out of the search results.
+ * keeps every version but the latest out of the search results.
  *
  * @param lang - Picks the page title and the description, and prefixes the canonical path
  * @param doc - Version, id and module of the page
