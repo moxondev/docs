@@ -343,6 +343,17 @@ export const CATALOGUE: EndpointMeta[] = [
         since: "v1",
     },
     {
+        slug: "contrast",
+        name: "Contrast",
+        category: "images",
+        tagline: { en: "WCAG contrast", fr: "Contraste WCAG" },
+        summary: {
+            en: "Compute the WCAG contrast ratio of two colors and check the AA, AAA and interface levels.",
+            fr: "Calculer le ratio de contraste WCAG de deux couleurs et vérifier les niveaux AA, AAA et interface.",
+        },
+        since: "v6",
+    },
+    {
         slug: "palette",
         name: "Palette",
         category: "images",
