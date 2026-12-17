@@ -1193,7 +1193,7 @@ export const NAV: Nav = {
             title: { en: "Algorithms", fr: "Algorithmes" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-11-16",
+            updated: "2026-12-17",
         },
         asymmetric: {
             title: { en: "Asymmetric", fr: "Asymmetric" },

@@ -38,7 +38,7 @@ export const page: Page = {
         en: "The `/algorithms` endpoint provides several algorithms to use as parameters. You can input one or two values depending on the algorithm.",
         fr: "L'endpoint `/algorithms` fournit plusieurs algorithmes à utiliser comme paramètres. Vous pouvez entrer une ou deux valeurs selon l'algorithme.",
     },
-    updated: "2026-11-16",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -256,13 +256,15 @@ export const page: Page = {
                                 {
                                     message:
                                         "Please provide a valid algorithm (?method={algorithm})",
-                                    description: "The `method` parameter is missing or invalid",
+                                    description:
+                                        "The `method` parameter is absent or empty (`missing_parameter`)",
                                     status: 400,
                                 },
                                 {
-                                    message: "Invalid input",
+                                    message:
+                                        "Please provide a valid algorithm (?method={algorithm})",
                                     description:
-                                        "The value exceeds the method's constraints or limits",
+                                        "The `method` value is not one of the algorithms (`invalid_parameter`)",
                                     status: 400,
                                 },
                                 {
@@ -302,7 +304,15 @@ export const page: Page = {
                                 {
                                     message:
                                         "Please provide a valid algorithm (?method={algorithm})",
-                                    description: "Le paramètre `method` est manquant ou invalide",
+                                    description:
+                                        "Le paramètre `method` est absent ou vide (`missing_parameter`)",
+                                    status: 400,
+                                },
+                                {
+                                    message:
+                                        "Please provide a valid algorithm (?method={algorithm})",
+                                    description:
+                                        "La valeur de `method` n'est pas un des algorithmes (`invalid_parameter`)",
                                     status: 400,
                                 },
                                 {
