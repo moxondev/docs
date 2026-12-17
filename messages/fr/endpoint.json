@@ -2,6 +2,7 @@
     "copyMarkdown": "Copier en Markdown",
     "markdownCopied": "Markdown copié",
     "playground": "Playground",
+    "added": "Ajouté en {version}",
     "toc": "Sur cette page",
     "sections": {
         "params": "Paramètres",

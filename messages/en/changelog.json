@@ -4,5 +4,6 @@
     "latest": "Latest release",
     "previous": "Previous version",
     "githubRelease": "View on GitHub",
-    "apiVersion": "API v{version}"
+    "apiVersion": "API v{version}",
+    "endpointsAdded": "Endpoints added"
 }
