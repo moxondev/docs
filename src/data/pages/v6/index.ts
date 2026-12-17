@@ -177,21 +177,22 @@ export const page: Page = {
                 {
                     type: "code",
                     lang: "json",
-                    text: '{\n    "message": "Too Many Requests",\n    "error": "You have exceeded the limit of 2000 requests per hour.",\n    "status": 429\n}',
+                    text: '{\n    "message": "Too Many Requests",\n    "error": "You have exceeded the limit of 2000 requests per hour.",\n    "status": 429,\n    "code": "rate_limit_hourly"\n}',
                 },
                 {
                     type: "p",
                     text: {
-                        en: "Depending on the endpoint and limiter, the error message may also be:",
-                        fr: "Selon l'endpoint et le limiteur appliqué, le message d'erreur peut aussi être :",
+                        en: "A `429` carries a `Retry-After` header, the seconds to wait, and one of four messages, each with its own [code](ref:index#error-codes):",
+                        fr: "Un `429` porte un en-tête `Retry-After`, le nombre de secondes à attendre, et l'un de quatre messages, chacun avec son propre [code](ref:index#error-codes) :",
                     },
                 },
                 {
                     type: "list",
                     items: [
-                        "`Global rate limit exceeded.`",
-                        "`Rate limit exceeded. Try again in X seconds.`",
-                        "`Too many requests from your network.`",
+                        "`You have exceeded the limit of X requests per hour.` (`rate_limit_hourly`)",
+                        "`Too many requests, please slow down.` (`rate_limit_burst`)",
+                        "`Global rate limit exceeded.` (`rate_limit_global`)",
+                        "`Too many requests from your network.` (`rate_limit_network`)",
                     ],
                 },
                 {
@@ -199,6 +200,13 @@ export const page: Page = {
                     text: {
                         en: "The last one is sent to an IPv6 client whose whole `/48` network went over its share, see [Authentication](ref:authentication#rate-limits).",
                         fr: "Le dernier est renvoyé à un client IPv6 dont tout le réseau `/48` a dépassé sa part, voir [Authentification](ref:authentication#rate-limits).",
+                    },
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "The per-user limit of [chat](ref:chat) and [tic-tac-toe](ref:tic-tac-toe) is not one of them: it answers a `400` with `Rate limit exceeded. Try again in X seconds.`",
+                        fr: "La limite par utilisateur du [chat](ref:chat) et du [tic-tac-toe](ref:tic-tac-toe) n'en fait pas partie : elle répond un `400` avec `Rate limit exceeded. Try again in X seconds.`",
                     },
                 },
             ],
