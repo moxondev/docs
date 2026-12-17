@@ -17,6 +17,7 @@ export interface EndpointMeta {
     tagline: Loc<string>;
     summary: Loc<string>;
     since: Version;
+    added: string;
     deprecated?: Version;
     unlisted?: Version[];
 }
@@ -107,6 +108,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Chiffrement RSA asymétrique : générer des paires de clés, chiffrer et déchiffrer.",
         },
         since: "v5",
+        added: "5.2.0",
     },
     {
         slug: "captcha",
@@ -118,6 +120,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des images CAPTCHA avec taille, couleurs et texte auto-généré personnalisables.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "hash",
@@ -129,6 +132,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Hasher du texte avec MD5, SHA-1, SHA-256, SHA-512 ou BLAKE2b.",
         },
         since: "v2",
+        added: "2.0.0",
     },
     {
         slug: "jwt",
@@ -140,6 +144,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Décoder un JSON Web Token : header, payload, signature et statut d'expiration.",
         },
         since: "v5",
+        added: "5.3.0",
     },
     {
         slug: "otp",
@@ -151,6 +156,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer et vérifier des mots de passe TOTP/HOTP avec support URI otpauth.",
         },
         since: "v5",
+        added: "5.1.0",
     },
     {
         slug: "password",
@@ -162,6 +168,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des mots de passe sécurisés ou des phrases de passe avec options personnalisables.",
         },
         since: "v4",
+        added: "4.7.0",
     },
     {
         slug: "pow",
@@ -173,6 +180,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Défi de preuve de travail : une protection anti-bot que la vision ne contourne pas.",
         },
         since: "v5",
+        added: "5.9.0",
     },
     {
         slug: "symmetric",
@@ -184,6 +192,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Chiffrement et déchiffrement AES symétrique avec AES-256-GCM, AES-256-CBC ou AES-128-GCM.",
         },
         since: "v5",
+        added: "5.1.0",
     },
     {
         slug: "token",
@@ -195,6 +204,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des tokens aléatoires sécurisés dans différents formats.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "base",
@@ -206,6 +216,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Convertir un nombre entre deux bases de 2 à 36, avec une précision arbitraire.",
         },
         since: "v5",
+        added: "5.8.0",
     },
     {
         slug: "case",
@@ -217,6 +228,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Convertir un texte entre 9 formats de casse : camelCase, snake_case, kebab-case, et plus.",
         },
         since: "v5",
+        added: "5.3.0",
     },
     {
         slug: "diff",
@@ -228,6 +240,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Comparer deux textes et obtenir la liste des changements, par ligne ou par mot.",
         },
         since: "v5",
+        added: "5.8.0",
     },
     {
         slug: "encode",
@@ -239,6 +252,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Encoder et décoder du texte en Base64, Morse, César, binaire, et plus.",
         },
         since: "v4",
+        added: "4.2.0",
     },
     {
         slug: "levenshtein",
@@ -250,6 +264,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Calculer la distance d'édition entre deux chaînes.",
         },
         since: "v3",
+        added: "3.0.0",
     },
     {
         slug: "read",
@@ -261,6 +276,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Analyser un texte : mots, phrases, syllabes, scores Flesch et temps de lecture.",
         },
         since: "v5",
+        added: "5.8.0",
     },
     {
         slug: "regex",
@@ -272,6 +288,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Tester un pattern regex contre un texte : correspondances, groupes capturants et nommés.",
         },
         since: "v4",
+        added: "4.8.0",
     },
     {
         slug: "text",
@@ -286,6 +303,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Utilitaires texte : slug, stats, Lorem Ipsum, nombre en lettres.",
         },
         since: "v4",
+        added: "4.2.0",
     },
     {
         slug: "avatar",
@@ -297,6 +315,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des avatars déterministes (identicon ou pixel art) à partir d'une chaîne seed.",
         },
         since: "v4",
+        added: "4.9.0",
     },
     {
         slug: "badge",
@@ -308,6 +327,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Dessiner un badge SVG autonome avec un libellé, des icônes, des couleurs et une seconde partie facultative.",
         },
         since: "v6",
+        added: "6.3.0",
     },
     {
         slug: "barcode",
@@ -319,6 +339,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des images de codes-barres aux formats Code 128, EAN-13, EAN-8, UPC-A ou Code 39.",
         },
         since: "v4",
+        added: "4.9.0",
     },
     {
         slug: "chart",
@@ -330,6 +351,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des graphiques SVG (barres, lignes, camembert, donut) à partir de données.",
         },
         since: "v5",
+        added: "5.0.0",
     },
     {
         slug: "color",
@@ -341,6 +363,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer ou convertir des couleurs avec valeurs HEX, RGB, HSL, HSV, HWB et CMYK.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "contrast",
@@ -352,6 +375,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Calculer le ratio de contraste WCAG de deux couleurs et vérifier les niveaux AA, AAA et interface.",
         },
         since: "v6",
+        added: "6.5.0",
     },
     {
         slug: "palette",
@@ -363,6 +387,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des palettes de couleurs harmonieuses à partir d'une couleur HEX.",
         },
         since: "v4",
+        added: "4.3.0",
     },
     {
         slug: "placeholder",
@@ -374,6 +399,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des placeholders SVG : images ou squelettes de chargement animés.",
         },
         since: "v4",
+        added: "4.3.0",
     },
     {
         slug: "qrcode",
@@ -385,6 +411,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des images QR code à partir d'une URL.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "algorithms",
@@ -396,6 +423,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Factorielle, fibonacci, nombres premiers, PGCD, chiffres romains, et plus.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "convert",
@@ -407,6 +435,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Conversion d'unités : température, longueur, poids, données et vitesse.",
         },
         since: "v1",
+        added: "1.9.0",
     },
     {
         slug: "cron",
@@ -418,6 +447,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Parser une expression cron : description lisible et prochains timestamps d'exécution.",
         },
         since: "v4",
+        added: "4.8.0",
     },
     {
         slug: "csv",
@@ -429,6 +459,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Convertir entre CSV et JSON, dans les deux sens.",
         },
         since: "v5",
+        added: "5.6.0",
     },
     {
         slug: "evaluate",
@@ -440,6 +471,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Évaluer des expressions mathématiques avec constantes, fonctions et opérateurs.",
         },
         since: "v5",
+        added: "5.0.0",
     },
     {
         slug: "matrix",
@@ -451,6 +483,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Opérations matricielles : addition, multiplication, déterminant, inverse, et plus.",
         },
         since: "v5",
+        added: "5.0.0",
     },
     {
         slug: "semver",
@@ -462,6 +495,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Analyser, incrémenter et comparer des versions sémantiques (semver.org).",
         },
         since: "v5",
+        added: "5.8.0",
     },
     {
         slug: "statistics",
@@ -473,6 +507,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Statistiques descriptives : moyenne, médiane, écart-type, et plus.",
         },
         since: "v4",
+        added: "4.1.0",
     },
     {
         slug: "time",
@@ -484,6 +519,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Heure actuelle ou aléatoire avec 17 formats et support des fuseaux.",
         },
         since: "v3",
+        added: "3.0.0",
     },
     {
         slug: "validate",
@@ -495,6 +531,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Valider des cartes bancaires (Luhn), IBAN et adresses email.",
         },
         since: "v4",
+        added: "4.2.0",
     },
     {
         slug: "address",
@@ -506,6 +543,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des adresses fictives réalistes pour 5 pays (FR, US, UK, DE, ES).",
         },
         since: "v4",
+        added: "4.7.0",
     },
     {
         slug: "credit",
@@ -517,6 +555,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des numéros de cartes bancaires fictifs Luhn-valides pour les tests.",
         },
         since: "v4",
+        added: "4.9.0",
     },
     {
         slug: "dice",
@@ -528,6 +567,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Lancer des dés en notation RPG (2d6+3, 1d20, 4d8).",
         },
         since: "v4",
+        added: "4.1.0",
     },
     {
         slug: "personal",
@@ -539,6 +579,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer une identité fictive aléatoire avec des détails personnels.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "username",
@@ -550,6 +591,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des noms d'utilisateur aléatoires (adjectif + animal).",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "uuid",
@@ -561,6 +603,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer des UUID v4 aléatoires, ou analyser la version et la variante d'un UUID.",
         },
         since: "v5",
+        added: "5.8.0",
     },
     {
         slug: "agent",
@@ -572,6 +615,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Parser un User-Agent : navigateur, OS, appareil, moteur et détection de bot.",
         },
         since: "v4",
+        added: "4.6.0",
     },
     {
         slug: "domain",
@@ -583,6 +627,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Générer un profil de domaine fictif : adresses IP, DNS, hébergeur, SSL, trafic et score SEO.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "geo",
@@ -597,6 +642,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Distance et cap entre deux coordonnées GPS (Haversine).",
         },
         since: "v4",
+        added: "4.3.0",
     },
     {
         slug: "headers",
@@ -608,6 +654,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Récupérer les en-têtes HTTP envoyés par le client, avec filtrage optionnel.",
         },
         since: "v4",
+        added: "4.6.0",
     },
     {
         slug: "hyperplanning",
@@ -619,6 +666,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Récupérer et analyser les emplois du temps Hyperplanning depuis une URL.",
         },
         since: "v3",
+        added: "3.2.0",
         deprecated: "v6",
         unlisted: ["v6"],
     },
@@ -632,6 +680,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Analyser une adresse IP : type, classe, forme binaire, valeur décimale et reverse DNS.",
         },
         since: "v4",
+        added: "4.6.0",
     },
     {
         slug: "url",
@@ -643,6 +692,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Décomposer une URL en schéma, hôte, port, chemin, paramètres et fragment.",
         },
         since: "v5",
+        added: "5.6.0",
     },
     {
         slug: "chat",
@@ -657,6 +707,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Envoyer et lire des messages dans des canaux publics ou privés, conservés une heure.",
         },
         since: "v2",
+        added: "2.2.0",
     },
     {
         slug: "infos",
@@ -668,6 +719,7 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Métadonnées de l'API : nombre d'endpoints, version, lien documentation.",
         },
         since: "v1",
+        added: "0.1.0",
     },
     {
         slug: "tic-tac-toe",
@@ -679,5 +731,6 @@ export const CATALOGUE: EndpointMeta[] = [
             fr: "Jouer au morpion en ligne à deux joueurs, en partie publique ou privée.",
         },
         since: "v2",
+        added: "2.7.0",
     },
 ];
