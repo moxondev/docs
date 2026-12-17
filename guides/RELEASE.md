@@ -32,7 +32,7 @@ npm run check
 **Commit:** `MAJOR: data: Add <names> endpoints`
 **File:** `src/data/catalogue.ts`
 
-Add an `EndpointMeta` in its category, in alphabetical order: `slug` (the page id), `name` (display name), `category`, `tagline` (the catalogue line, short, both languages), `summary` (one sentence, both languages: the search and meta description), and `since` (the first version that has it). The page of an endpoint with a sub-path such as `/chat/clear` is `chat/clear.ts` next to `chat.ts`, and only the parent has an entry.
+Add an `EndpointMeta` in its category, in alphabetical order: `slug` (the page id), `name` (display name), `category`, `tagline` (the catalogue line, short, both languages), `summary` (one sentence, both languages: the search and meta description), `since` (the first major that has it) and `added` (the release that first serves it, such as `"6.5.0"`; the endpoint page says "Added in 6.5.0" and the changelog of that release lists the endpoint from it, so there is no "new" mark to remove later; a release from 4.0.0 on needs its changelog page, which a test checks). The page of an endpoint with a sub-path such as `/chat/clear` is `chat/clear.ts` next to `chat.ts`, and only the parent has an entry.
 
 The home counts its endpoints from this file. `scripts/pages.ts` asserts the listed total of each category of the latest version (`LATEST_COUNTS`, 51 in 7 categories for v6): when a category gains or loses an endpoint, update that list in the same commit or the check fails with `counts`.
 
