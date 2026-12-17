@@ -7,6 +7,7 @@ import { Scope } from "@/components/doc/blocks/Scope";
 import { Crumbs } from "@/components/doc/nav/Crumbs";
 import { Pager } from "@/components/doc/nav/Pager";
 import { Toc } from "@/components/doc/nav/Toc";
+import { Added } from "@/components/doc/page/Added";
 import { Contrib } from "@/components/doc/page/Contrib";
 import { Title } from "@/components/doc/page/Title";
 import { Sentinel } from "@/components/layout/header/Sentinel";
@@ -70,7 +71,10 @@ export async function DocPage({ lang, params }: DocPageProps) {
     const content = (
         <>
             <div className={cn(operation && "wide:col-start-1")}>
-                <Crumbs ctx={ctx} />
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[14px]/5 text-faint">
+                    <Crumbs ctx={ctx} />
+                    <Added ctx={ctx} />
+                </div>
                 <div className="mt-4">
                     <Title ctx={ctx} hasTry={operation !== undefined} />
                 </div>
