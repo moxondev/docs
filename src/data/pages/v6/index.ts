@@ -281,6 +281,18 @@ export const page: Page = {
                     lang: "json",
                     text: '{\n    "message": "Not Found",\n    "error": "Endpoint \'/v6/doesnotexist\' does not exist.",\n    "status": 404,\n    "code": "endpoint_not_found"\n}',
                 },
+                {
+                    type: "p",
+                    text: {
+                        en: "A `GET` on an endpoint that only accepts `POST` answers `405`, and its `Allow` header lists the methods that work:",
+                        fr: "Un `GET` sur un endpoint qui n'accepte que `POST` répond `405`, et son en-tête `Allow` liste les méthodes qui fonctionnent :",
+                    },
+                },
+                {
+                    type: "code",
+                    lang: "json",
+                    text: '{\n    "message": "Method Not Allowed",\n    "error": "This endpoint only supports POST requests.",\n    "status": 405,\n    "code": "method_not_allowed"\n}',
+                },
             ],
         },
         {
@@ -438,6 +450,68 @@ export const page: Page = {
                     text: {
                         en: "`message` is the title of the status: `Bad Request` (400), `Unauthorized` (401), `Forbidden` (403), `Not Found` (404), `Method Not Allowed` (405), `Conflict` (409), `Payload Too Large` (413), `Unsupported Media Type` (415), `Unprocessable Entity` (422), `Too Many Requests` (429), `Internal Server Error` (500), `Bad Gateway` (502), `Service Unavailable` (503) and `Gateway Timeout` (504). Any other status is titled `Error`.",
                         fr: "`message` est le titre du statut : `Bad Request` (400), `Unauthorized` (401), `Forbidden` (403), `Not Found` (404), `Method Not Allowed` (405), `Conflict` (409), `Payload Too Large` (413), `Unsupported Media Type` (415), `Unprocessable Entity` (422), `Too Many Requests` (429), `Internal Server Error` (500), `Bad Gateway` (502), `Service Unavailable` (503) et `Gateway Timeout` (504). Tout autre statut est intitulé `Error`.",
+                    },
+                },
+            ],
+        },
+        {
+            id: "response-headers",
+            level: 3,
+            title: { en: "Response Headers", fr: "En-têtes de réponse" },
+            aliases: ["en-tetes-de-reponse"],
+            blocks: [
+                {
+                    type: "p",
+                    text: {
+                        en: "Besides the [rate limit headers](ref:authentication#rate-limit-headers), an answer can carry these headers, in every version:",
+                        fr: "Outre les [en-têtes de limitation de débit](ref:authentication#rate-limit-headers), une réponse peut porter ces en-têtes, dans toutes les versions :",
+                    },
+                },
+                {
+                    type: "table",
+                    head: {
+                        en: ["Header", "Sent on", "Meaning"],
+                        fr: ["En-tête", "Envoyé sur", "Signification"],
+                    },
+                    rows: [
+                        [
+                            "`X-Robots-Tag: noindex`",
+                            {
+                                en: "Every answer, errors included",
+                                fr: "Toute réponse, erreurs comprises",
+                            },
+                            {
+                                en: "Asks search engines not to index the answers: the API sends data, not web pages. It is a request to crawlers and not an access control, and nothing changes for the callers.",
+                                fr: "Demande aux moteurs de recherche de ne pas indexer les réponses : l'API envoie des données et non des pages web. C'est une demande faite aux robots et non un contrôle d'accès, et rien ne change pour les appelants.",
+                            },
+                        ],
+                        [
+                            "`Allow: POST, OPTIONS`",
+                            "`405`",
+                            {
+                                en: "The methods that the endpoint accepts.",
+                                fr: "Les méthodes que l'endpoint accepte.",
+                            },
+                        ],
+                        [
+                            "`WWW-Authenticate: Bearer`",
+                            {
+                                en: "`401` of an unknown token",
+                                fr: "`401` d'un token inconnu",
+                            },
+                            {
+                                en: "The token goes in an `Authorization: Bearer` header, see [Authentication](ref:authentication#invalid-token).",
+                                fr: "Le token se passe dans un en-tête `Authorization: Bearer`, voir [Authentification](ref:authentication#invalid-token).",
+                            },
+                        ],
+                    ],
+                    kind: "definition",
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "A script running in a browser can read `X-Captcha-Text`, `X-Captcha-Token`, the three `X-RateLimit` headers, `Retry-After`, `Allow` and `WWW-Authenticate`: the API exposes them through CORS.",
+                        fr: "Un script exécuté dans un navigateur peut lire `X-Captcha-Text`, `X-Captcha-Token`, les trois en-têtes `X-RateLimit`, `Retry-After`, `Allow` et `WWW-Authenticate` : l'API les expose par CORS.",
                     },
                 },
             ],
