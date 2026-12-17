@@ -47,9 +47,9 @@ function inFamily(link: NavLink, slug: string | undefined): boolean {
 }
 
 /**
- * One row of the sidebar: the name, then at the end of the row the pictogram of the status and
- * the method chips, so that the names of a category line up. The word of the status shows only in
- * a tooltip, because a yellow marker would vanish on the yellow ground of the current row.
+ * One row of the sidebar: the name, then the status pictogram and the method chips, which sit at
+ * the end of the row or, with several methods, on a line under the name so that it never wraps.
+ * The status word shows only in a tooltip, since a yellow marker would vanish on the current row.
  *
  * @param link - Entry to show: title, path, methods
  * @param label - Text to print instead of the page title (the messages name the guides)
@@ -57,18 +57,27 @@ function inFamily(link: NavLink, slug: string | undefined): boolean {
  */
 function Row({ link, label, current }: RowProps) {
     const common = useTranslations("common");
+    const stacked = link.methods.length > 1;
+    const status = link.status ? <Status status={link.status} titled={false} /> : null;
     const row = (
         <Link
             href={link.href}
             prefetch={false}
             aria-current={current === link.slug ? "page" : undefined}
-            className={cn(ROW, "px-2.5 py-1.25")}
+            className={cn(ROW, "px-2.5 py-1.25", stacked && "flex-wrap gap-y-1")}
         >
             {label ?? link.title}
-            <span className="ml-auto flex items-center gap-1.5">
-                {link.status ? <Status status={link.status} titled={false} /> : null}
-                <Method methods={link.methods} variant="tag" />
-            </span>
+            {stacked ? (
+                <>
+                    {status ? <span className="ml-auto flex items-center">{status}</span> : null}
+                    <Method methods={link.methods} variant="tag" className="basis-full" />
+                </>
+            ) : (
+                <span className="ml-auto flex items-center gap-1.5">
+                    {status}
+                    <Method methods={link.methods} variant="tag" />
+                </span>
+            )}
         </Link>
     );
 
