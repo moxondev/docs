@@ -223,6 +223,7 @@ export const PAGES: Record<Version, Record<string, () => Promise<Page>>> = {
         "chat/messages": () => import("./v6/chat/messages").then((m) => m.page),
         "chat/private": () => import("./v6/chat/private").then((m) => m.page),
         color: () => import("./v6/color").then((m) => m.page),
+        contrast: () => import("./v6/contrast").then((m) => m.page),
         convert: () => import("./v6/convert").then((m) => m.page),
         credit: () => import("./v6/credit").then((m) => m.page),
         cron: () => import("./v6/cron").then((m) => m.page),

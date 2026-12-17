@@ -1341,6 +1341,12 @@ export const NAV: Nav = {
             methods: ["get"],
             updated: "2026-09-12",
         },
+        contrast: {
+            title: { en: "Contrast", fr: "Contraste" },
+            kind: "endpoint",
+            methods: ["get"],
+            updated: "2026-12-17",
+        },
         convert: {
             title: { en: "Unit Conversion", fr: "Conversion d'unités" },
             kind: "endpoint",

@@ -224,6 +224,7 @@ export const KINDS: PageIndex = {
         "chat/messages": { kind: "endpoint" },
         "chat/private": { kind: "endpoint" },
         color: { kind: "endpoint" },
+        contrast: { kind: "endpoint" },
         convert: { kind: "endpoint" },
         credit: { kind: "endpoint" },
         cron: { kind: "endpoint" },
