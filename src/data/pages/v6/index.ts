@@ -10,7 +10,7 @@ export const page: Page = {
         fr: "Bienvenue dans la documentation de l'**API moxon v6**. Cette API fournit une collection complète d'endpoints utilitaires pour les développeurs.",
     },
     banner: true,
-    updated: "2026-11-17",
+    updated: "2026-12-17",
     operations: [{ id: "default", method: "get", path: "/infos", try: true, params: [] }],
     sections: [
         { id: "", blocks: [] },
@@ -239,8 +239,34 @@ export const page: Page = {
                     type: "code",
                     lang: "json",
                     text: {
-                        en: '{\n    "message": "Bad Request",\n    "error": "Description of the error",\n    "status": 400\n}',
-                        fr: '{\n    "message": "Bad Request",\n    "error": "Description de l\'erreur",\n    "status": 400\n}',
+                        en: '{\n    "message": "Bad Request",\n    "error": "Description of the error",\n    "status": 400,\n    "code": "invalid_parameter"\n}',
+                        fr: '{\n    "message": "Bad Request",\n    "error": "Description de l\'erreur",\n    "status": 400,\n    "code": "invalid_parameter"\n}',
+                    },
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "`message` is the title of the HTTP status, `error` says what went wrong, `status` is the status as a number and `code` is a stable name for the failure. React to `code` and show `error` to a person: the text of `error` may be reworded, a `code` is meant to stay.",
+                        fr: "`message` est le titre du statut HTTP, `error` dit ce qui s'est passé, `status` est le statut sous forme de nombre et `code` est un nom stable de l'échec. Réagissez à `code` et affichez `error` à une personne : le texte de `error` peut être reformulé, un `code` est fait pour rester.",
+                    },
+                },
+                {
+                    type: "callout",
+                    kind: "tip",
+                    title: { en: "New in 6.5.0", fr: "Nouveau en 6.5.0" },
+                    body: {
+                        en: [
+                            {
+                                type: "p",
+                                text: "`code` is new and exists in v6 only: v4 and v5 answer without it, and a request whose version is unknown, such as `/v9/foo`, is answered in the v6 format. No message and no status changed with it. Every code is listed under [Error Codes](ref:index#error-codes).",
+                            },
+                        ],
+                        fr: [
+                            {
+                                type: "p",
+                                text: "`code` est nouveau et n'existe qu'en v6 : la v4 et la v5 répondent sans lui, et une requête dont la version est inconnue, comme `/v9/foo`, reçoit une réponse au format v6. Aucun message et aucun statut n'a changé avec lui. Chaque code est listé sous [Codes d'erreur](ref:index#error-codes).",
+                            },
+                        ],
                     },
                 },
                 {
@@ -253,7 +279,166 @@ export const page: Page = {
                 {
                     type: "code",
                     lang: "json",
-                    text: '{\n    "message": "Not Found",\n    "error": "Endpoint \'/v6/doesnotexist\' does not exist.",\n    "status": 404\n}',
+                    text: '{\n    "message": "Not Found",\n    "error": "Endpoint \'/v6/doesnotexist\' does not exist.",\n    "status": 404,\n    "code": "endpoint_not_found"\n}',
+                },
+            ],
+        },
+        {
+            id: "error-codes",
+            level: 3,
+            title: { en: "Error Codes", fr: "Codes d'erreur" },
+            aliases: ["codes-d-erreur"],
+            blocks: [
+                {
+                    type: "p",
+                    text: {
+                        en: "Every error of a v6 answer carries one of these codes. The code names the situation, not the text: two different messages can share a code.",
+                        fr: "Chaque erreur d'une réponse v6 porte l'un de ces codes. Le code nomme la situation et non le texte : deux messages différents peuvent partager un code.",
+                    },
+                },
+                {
+                    type: "table",
+                    head: {
+                        en: ["Code", "Status", "When"],
+                        fr: ["Code", "Statut", "Quand"],
+                    },
+                    rows: [
+                        [
+                            "`missing_parameter`",
+                            "`400`",
+                            {
+                                en: "A required parameter is absent or empty, or a value the route of the endpoint refuses before it runs, such as a size or dimensions that are not numbers or an unknown chart type. The message starts with `Please provide`.",
+                                fr: "Un paramètre obligatoire est absent ou vide, ou une valeur que la route de l'endpoint refuse avant son exécution, comme une taille ou des dimensions non numériques ou un type de graphique inconnu. Le message commence par `Please provide`.",
+                            },
+                        ],
+                        [
+                            "`invalid_parameter`",
+                            "`400`",
+                            {
+                                en: "Any other `400`: an invalid value caught by the endpoint itself, an unknown option, a limit on a size, or the per-user limit of [chat](ref:chat) and [tic-tac-toe](ref:tic-tac-toe).",
+                                fr: "Tout autre `400` : une valeur invalide relevée par l'endpoint lui-même, une option inconnue, une limite de taille, ou la limite par utilisateur du [chat](ref:chat) et du [tic-tac-toe](ref:tic-tac-toe).",
+                            },
+                        ],
+                        [
+                            "`malformed_body`",
+                            "`400`",
+                            {
+                                en: "The request body cannot be read as sent: invalid JSON, an aborted request or a wrong length. `error` holds the message of the parser.",
+                                fr: "Le corps de la requête ne peut pas être lu tel qu'il a été envoyé : JSON invalide, requête interrompue ou longueur incorrecte. `error` contient le message de l'analyseur.",
+                            },
+                        ],
+                        [
+                            "`invalid_token`",
+                            "`401`",
+                            {
+                                en: "The token is unknown, see [Authentication](ref:authentication#invalid-token). The `/logs` route of an instance uses the same code for a wrong `X-Logs-Token`.",
+                                fr: "Le token est inconnu, voir [Authentification](ref:authentication#invalid-token). La route `/logs` d'une instance utilise le même code pour un `X-Logs-Token` incorrect.",
+                            },
+                        ],
+                        [
+                            "`endpoint_not_found`",
+                            "`404`",
+                            {
+                                en: "The path does not exist, or the endpoint does not answer this method.",
+                                fr: "Le chemin n'existe pas, ou l'endpoint ne répond pas à cette méthode.",
+                            },
+                        ],
+                        [
+                            "`not_available_in_version`",
+                            "`404`",
+                            {
+                                en: "The endpoint exists, but not in the version requested.",
+                                fr: "L'endpoint existe, mais pas dans la version demandée.",
+                            },
+                        ],
+                        [
+                            "`version_not_found`",
+                            "`404`",
+                            {
+                                en: "The version in the path does not exist, as in `/v9/foo`.",
+                                fr: "La version du chemin n'existe pas, comme dans `/v9/foo`.",
+                            },
+                        ],
+                        [
+                            "`method_not_allowed`",
+                            "`405`",
+                            {
+                                en: "A `GET` on an endpoint that only accepts `POST`.",
+                                fr: "Un `GET` sur un endpoint qui n'accepte que `POST`.",
+                            },
+                        ],
+                        [
+                            "`payload_too_large`",
+                            "`413`",
+                            {
+                                en: "The request body is over 10 KB, or a URL-encoded body has too many fields.",
+                                fr: "Le corps de la requête dépasse 10 Ko, ou un corps URL-encodé a trop de champs.",
+                            },
+                        ],
+                        [
+                            "`unsupported_media_type`",
+                            "`415`",
+                            {
+                                en: "The body uses a charset or a content encoding the server does not read.",
+                                fr: "Le corps utilise un jeu de caractères ou un encodage de contenu que le serveur ne lit pas.",
+                            },
+                        ],
+                        [
+                            "`rate_limit_hourly`",
+                            "`429`",
+                            {
+                                en: "Your hourly quota is used up.",
+                                fr: "Votre quota horaire est épuisé.",
+                            },
+                        ],
+                        [
+                            "`rate_limit_burst`",
+                            "`429`",
+                            {
+                                en: "Too many requests in 10 seconds.",
+                                fr: "Trop de requêtes en 10 secondes.",
+                            },
+                        ],
+                        [
+                            "`rate_limit_network`",
+                            "`429`",
+                            {
+                                en: "Your whole IPv6 `/48` network went over its share.",
+                                fr: "Tout votre réseau IPv6 `/48` a dépassé sa part.",
+                            },
+                        ],
+                        [
+                            "`rate_limit_global`",
+                            "`429`",
+                            {
+                                en: "The instance as a whole reached its hourly budget.",
+                                fr: "L'instance dans son ensemble a atteint son budget horaire.",
+                            },
+                        ],
+                        [
+                            "`internal_error`",
+                            "`500`",
+                            {
+                                en: "An unexpected error of the server.",
+                                fr: "Une erreur inattendue du serveur.",
+                            },
+                        ],
+                    ],
+                    kind: "definition",
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "A parameter that an endpoint checks itself, once it runs, answers `invalid_parameter` even when the message says `Please provide`: `value` of [/validate](ref:validate) and `target` of [/time](ref:time) are two of them.",
+                        fr: "Un paramètre qu'un endpoint vérifie lui-même, une fois lancé, répond `invalid_parameter` même quand le message dit `Please provide` : `value` de [/validate](ref:validate) et `target` de [/time](ref:time) en sont deux.",
+                    },
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "`message` is the title of the status: `Bad Request` (400), `Unauthorized` (401), `Forbidden` (403), `Not Found` (404), `Method Not Allowed` (405), `Conflict` (409), `Payload Too Large` (413), `Unsupported Media Type` (415), `Unprocessable Entity` (422), `Too Many Requests` (429), `Internal Server Error` (500), `Bad Gateway` (502), `Service Unavailable` (503) and `Gateway Timeout` (504). Any other status is titled `Error`.",
+                        fr: "`message` est le titre du statut : `Bad Request` (400), `Unauthorized` (401), `Forbidden` (403), `Not Found` (404), `Method Not Allowed` (405), `Conflict` (409), `Payload Too Large` (413), `Unsupported Media Type` (415), `Unprocessable Entity` (422), `Too Many Requests` (429), `Internal Server Error` (500), `Bad Gateway` (502), `Service Unavailable` (503) et `Gateway Timeout` (504). Tout autre statut est intitulé `Error`.",
+                    },
                 },
             ],
         },
