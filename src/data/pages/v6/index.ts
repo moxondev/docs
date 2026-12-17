@@ -546,18 +546,18 @@ export const page: Page = {
                 {
                     type: "callout",
                     kind: "tip",
-                    title: { en: "New in 6.4.0", fr: "Nouveau en 6.4.0" },
+                    title: { en: "New in 6.5.0", fr: "Nouveau en 6.5.0" },
                     body: {
                         en: [
                             {
                                 type: "p",
-                                text: "6.4.0 publishes the server as a Docker image, `ghcr.io/moxondev/api`, for `amd64` and `arm64`, and the manifest now declares 41 endpoints. [/badge](ref:badge) also refuses invisible characters in its text. See the [6.4.0 changelog](ref:changelog/6.4.0).",
+                                text: "6.5.0 adds [/contrast](ref:contrast), the WCAG contrast ratio of two colors, and gives every error of v6 a `code`, see [Error Codes](ref:index#error-codes). A `429` of the burst limit now carries the exact wait in `Retry-After` and the quota headers. See the [6.5.0 changelog](ref:changelog/6.5.0).",
                             },
                         ],
                         fr: [
                             {
                                 type: "p",
-                                text: "La 6.4.0 publie le serveur sous forme d'image Docker, `ghcr.io/moxondev/api`, pour `amd64` et `arm64`, et le manifest déclare désormais 41 endpoints. [/badge](ref:badge) refuse aussi les caractères invisibles dans son texte. Voir le [changelog de la 6.4.0](ref:changelog/6.4.0).",
+                                text: "La 6.5.0 ajoute [/contrast](ref:contrast), le ratio de contraste WCAG de deux couleurs, et donne un `code` à chaque erreur de la v6, voir [Codes d'erreur](ref:index#error-codes). Un `429` de la limite de burst porte maintenant l'attente exacte dans `Retry-After` et les en-têtes de quota. Voir le [changelog de la 6.5.0](ref:changelog/6.5.0).",
                             },
                         ],
                     },
