@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/chat/private` endpoint retrieves the messages sent during the last hour, up to the 200 most recent, belonging to a private chat.",
         fr: "L'endpoint `/chat/private` récupère les messages envoyés durant la dernière heure, dans la limite des 200 plus récents, appartenant à un chat privé.",
     },
-    updated: "2026-11-14",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -192,7 +192,7 @@ export const page: Page = {
                             status: 400,
                         },
                         {
-                            message: "Rate limit exceeded",
+                            message: "Rate limit exceeded. Try again in X seconds.",
                             description: {
                                 en: "Too many requests in a short period",
                                 fr: "Limite de requêtes atteinte",

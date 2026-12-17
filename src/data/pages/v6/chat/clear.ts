@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/chat/clear` endpoint clears all messages from a private chat. It takes `token`, `username` and `session` in a JSON body and returns a confirmation `message`.",
         fr: "L'endpoint `/chat/clear` efface tous les messages d'un chat privé. Il prend `token`, `username` et `session` dans un body JSON et retourne un `message` de confirmation.",
     },
-    updated: "2026-12-10",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -222,7 +222,7 @@ export const page: Page = {
                             status: 400,
                         },
                         {
-                            message: "Rate limit exceeded",
+                            message: "Rate limit exceeded. Try again in X seconds.",
                             description: {
                                 en: "Too many requests in a short period",
                                 fr: "Limite de requêtes atteinte",

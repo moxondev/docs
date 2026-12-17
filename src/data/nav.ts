@@ -1321,7 +1321,7 @@ export const NAV: Nav = {
             title: { en: "Chat Clear", fr: "Chat Effacer" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-12-10",
+            updated: "2026-12-17",
         },
         "chat/messages": {
             title: { en: "Chat Messages", fr: "Chat Messages" },
@@ -1333,7 +1333,7 @@ export const NAV: Nav = {
             title: { en: "Private Chat", fr: "Chat Privé" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-11-14",
+            updated: "2026-12-17",
         },
         color: {
             title: { en: "Color Generation", fr: "Génération de couleur" },
