@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/palette` endpoint generates a harmonious color palette from a base HEX color and a type such as `triadic`. Each color is returned in HEX, RGB and HSL.",
         fr: "L'endpoint `/palette` génère une palette harmonieuse à partir d'une couleur HEX et d'un type comme `triadic`. Chaque couleur est retournée en HEX, RGB et HSL.",
     },
-    updated: "2026-12-10",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -208,6 +208,26 @@ export const page: Page = {
                                 fr: "Type de palette invalide",
                             },
                             status: 400,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            id: "related-endpoints",
+            level: 2,
+            title: { en: "Related Endpoints", fr: "Endpoints associés" },
+            blocks: [
+                {
+                    type: "related",
+                    items: [
+                        {
+                            label: "",
+                            to: "contrast",
+                            description: {
+                                en: "WCAG contrast ratio of two colors",
+                                fr: "Ratio de contraste WCAG de deux couleurs",
+                            },
                         },
                     ],
                 },

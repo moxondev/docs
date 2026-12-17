@@ -1339,7 +1339,7 @@ export const NAV: Nav = {
             title: { en: "Color Generation", fr: "Génération de couleur" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-17",
         },
         contrast: {
             title: { en: "Contrast", fr: "Contraste" },
@@ -1485,7 +1485,7 @@ export const NAV: Nav = {
             title: { en: "Palette", fr: "Palette" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-12-10",
+            updated: "2026-12-17",
         },
         password: {
             title: { en: "Password Generation", fr: "Génération de mots de passe" },

@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/color` endpoint generates a color in multiple formats. You can provide a HEX color to convert, or omit it to get a random color.",
         fr: "L'endpoint `/color` génère une couleur en plusieurs formats. Vous pouvez fournir une couleur HEX à convertir, ou l'omettre pour obtenir une couleur aléatoire.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -141,6 +141,26 @@ export const page: Page = {
                                 fr: "Le paramètre `hex` n'est pas un hex valide",
                             },
                             status: 400,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            id: "related-endpoints",
+            level: 2,
+            title: { en: "Related Endpoints", fr: "Endpoints associés" },
+            blocks: [
+                {
+                    type: "related",
+                    items: [
+                        {
+                            label: "",
+                            to: "contrast",
+                            description: {
+                                en: "WCAG contrast ratio of two colors",
+                                fr: "Ratio de contraste WCAG de deux couleurs",
+                            },
                         },
                     ],
                 },
