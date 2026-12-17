@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The moxon API identifies your plan from a Bearer token in the `Authorization` header. `GET /auth` returns the tier and limits, and no token means the Free tier.",
         fr: "L'API moxon identifie votre plan par un token Bearer (en-tête `Authorization`). `GET /auth` retourne le tier et les limites. Sans token, c'est l'offre Gratuit.",
     },
-    updated: "2026-12-10",
+    updated: "2026-12-17",
     sections: [
         { id: "", blocks: [] },
         {
@@ -110,13 +110,21 @@ export const page: Page = {
                         en: [
                             {
                                 type: "p",
-                                text: "The burst limit prevents sending too many requests in a short window. If you exceed the burst limit, you will receive a `429 Too Many Requests` response.",
+                                text: "The burst limit prevents sending too many requests in a short window: more than the burst of your plan within a sliding 10-second window. If you exceed it, you receive a `429 Too Many Requests` response whose `error` is `Too many requests, please slow down.` and whose `code` is `rate_limit_burst`.",
+                            },
+                            {
+                                type: "p",
+                                text: "`Retry-After` holds the exact wait in whole seconds, between 1 and 10. Requests refused this way still count in the 10-second window, so a client that keeps sending stays refused: wait for the `Retry-After` delay. The answer also carries the [quota headers](#rate-limit-headers) of your hourly quota, and the refused request does not use that quota.",
                             },
                         ],
                         fr: [
                             {
                                 type: "p",
-                                text: "La limite de burst empêche l'envoi de trop de requêtes dans un court laps de temps. Si vous dépassez la limite de burst, vous recevrez une réponse `429 Too Many Requests`.",
+                                text: "La limite de burst empêche l'envoi de trop de requêtes dans un court laps de temps : plus que le burst de votre offre dans une fenêtre glissante de 10 secondes. Si vous la dépassez, vous recevez une réponse `429 Too Many Requests` dont l'`error` est `Too many requests, please slow down.` et dont le `code` est `rate_limit_burst`.",
+                            },
+                            {
+                                type: "p",
+                                text: "`Retry-After` donne l'attente exacte en secondes entières, entre 1 et 10. Les requêtes refusées de cette façon comptent toujours dans la fenêtre de 10 secondes : un client qui continue d'envoyer reste refusé, attendez donc le délai de `Retry-After`. La réponse porte aussi les [en-têtes de quota](#rate-limit-headers) de votre quota horaire, et la requête refusée n'utilise pas ce quota.",
                             },
                         ],
                     },
@@ -135,7 +143,8 @@ export const page: Page = {
                                 type: "list",
                                 items: [
                                     "An IPv6 client is counted by its `/64` block, so changing address inside it does not reset the quota. An IPv4-mapped IPv6 address counts as its IPv4 address.",
-                                    "All the `/64` blocks of one `/48` network share four times the hourly quota of the plan (8,000 requests per hour on Free). Beyond it, the API answers `429` with `Too many requests from your network.` and a `Retry-After` header.",
+                                    "All the `/64` blocks of one `/48` network share four times the hourly quota of the plan (8,000 requests per hour on Free). Beyond it, the API answers `429` with `Too many requests from your network.` (`rate_limit_network`), a `Retry-After` header and the three `X-RateLimit` headers of the quota of your own address.",
+                                    "The hourly quota follows the UTC clock hour, and it counts the requests it refuses: past the limit, the API answers `429` with `You have exceeded the limit of 2000 requests per hour.` (`rate_limit_hourly`, the number of your plan) until the next full hour. The instance-wide limit answers `429` with `Global rate limit exceeded.` (`rate_limit_global`).",
                                     "The limiter runs before the body is read, so a request with a malformed body or a body larger than 10 KB counts against your quota like any other. The instance-wide limit counts only the requests that were admitted.",
                                 ],
                             },
@@ -146,7 +155,8 @@ export const page: Page = {
                                 type: "list",
                                 items: [
                                     "Un client IPv6 est compté par son bloc `/64` : changer d'adresse à l'intérieur de ce bloc ne remet pas le quota à zéro. Une adresse IPv6 mappée IPv4 compte comme son adresse IPv4.",
-                                    "Tous les blocs `/64` d'un même réseau `/48` se partagent quatre fois le quota horaire de l'offre (8 000 requêtes par heure en Gratuit). Au-delà, l'API répond `429` avec `Too many requests from your network.` et un en-tête `Retry-After`.",
+                                    "Tous les blocs `/64` d'un même réseau `/48` se partagent quatre fois le quota horaire de l'offre (8 000 requêtes par heure en Gratuit). Au-delà, l'API répond `429` avec `Too many requests from your network.` (`rate_limit_network`), un en-tête `Retry-After` et les trois en-têtes `X-RateLimit` du quota de votre propre adresse.",
+                                    "Le quota horaire suit l'heure pleine UTC et compte aussi les requêtes qu'il refuse : au-delà de la limite, l'API répond `429` avec `You have exceeded the limit of 2000 requests per hour.` (`rate_limit_hourly`, le nombre de votre offre) jusqu'à l'heure pleine suivante. La limite globale de l'instance répond `429` avec `Global rate limit exceeded.` (`rate_limit_global`).",
                                     "Le limiteur s'exécute avant la lecture du corps : une requête dont le corps est mal formé ou dépasse 10 Ko est comptée dans votre quota comme n'importe quelle autre. La limite globale de l'instance ne compte que les requêtes admises.",
                                 ],
                             },
@@ -171,8 +181,15 @@ export const page: Page = {
                 {
                     type: "p",
                     text: {
-                        en: "Every response carries your current quota, so a client can pace itself instead of discovering its limit by hitting it.",
-                        fr: "Chaque réponse porte votre quota courant, ce qui permet à un client de s'auto-réguler au lieu de découvrir sa limite en la dépassant.",
+                        en: "The three `X-RateLimit` headers carry your current quota, so a client can pace itself instead of discovering its limit by hitting it. They are on every answer the limiter lets through, and on the hourly, network and burst `429`.",
+                        fr: "Les trois en-têtes `X-RateLimit` portent votre quota courant, ce qui permet à un client de s'auto-réguler au lieu de découvrir sa limite en la dépassant. Ils sont sur chaque réponse que le limiteur laisse passer, ainsi que sur les `429` horaire, réseau et de burst.",
+                    },
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "They are absent on the `401` of an invalid Bearer token (the `401` of `/logs` is sent after the limiter and carries them), on the global `429` (which carries only `Retry-After`), on CORS preflights, on `/robots.txt` and on `/favicon.ico`.",
+                        fr: "Ils sont absents du `401` d'un token Bearer invalide (le `401` de `/logs` est envoyé après le limiteur et les porte), du `429` global (qui ne porte que `Retry-After`), des requêtes préliminaires CORS, de `/robots.txt` et de `/favicon.ico`.",
                     },
                 },
                 {
@@ -196,15 +213,15 @@ export const page: Page = {
                         [
                             "`X-RateLimit-Reset`",
                             {
-                                en: "When the window resets",
-                                fr: "Moment où la fenêtre est réinitialisée",
+                                en: "When the window resets, in epoch seconds: the next full UTC hour",
+                                fr: "Moment où la fenêtre est réinitialisée, en secondes epoch : la prochaine heure pleine UTC",
                             },
                         ],
                         [
                             "`Retry-After`",
                             {
-                                en: "Seconds to wait before retrying, sent only on a `429`",
-                                fr: "Secondes à attendre avant de réessayer, envoyé uniquement sur `429`",
+                                en: "Whole seconds to wait before retrying (at least 1), sent only on a `429`",
+                                fr: "Secondes entières à attendre avant de réessayer (au moins 1), envoyé uniquement sur `429`",
                             },
                         ],
                     ],
@@ -225,6 +242,25 @@ export const page: Page = {
                             {
                                 type: "p",
                                 text: "Ces en-têtes n'existaient pas avant la 6.0.0. Lisez `X-RateLimit-Remaining` sur chaque réponse et ralentissez à l'approche de zéro, plutôt que d'attendre un `429`.",
+                            },
+                        ],
+                    },
+                },
+                {
+                    type: "callout",
+                    kind: "tip",
+                    title: { en: "Changed in 6.5.0", fr: "Changement en 6.5.0" },
+                    body: {
+                        en: [
+                            {
+                                type: "p",
+                                text: "A `429` caused by the burst limit now carries the same quota headers as the hourly and network refusals, and a `Retry-After` that is the exact wait instead of a fixed 10 seconds.",
+                            },
+                        ],
+                        fr: [
+                            {
+                                type: "p",
+                                text: "Un `429` dû à la limite de burst porte désormais les mêmes en-têtes de quota que les refus horaire et réseau, et un `Retry-After` qui est l'attente exacte au lieu de 10 secondes fixes.",
                             },
                         ],
                     },
@@ -254,7 +290,14 @@ export const page: Page = {
                 {
                     type: "code",
                     lang: "json",
-                    text: '{\n    "message": "Unauthorized",\n    "error": "Invalid token.",\n    "status": 401\n}',
+                    text: '{\n    "message": "Unauthorized",\n    "error": "Invalid token.",\n    "status": 401,\n    "code": "invalid_token"\n}',
+                },
+                {
+                    type: "p",
+                    text: {
+                        en: "The answer carries the header `WWW-Authenticate: Bearer`, which a browser script can read because it is exposed through CORS, and `GET /auth` answers the same way. A request with no token is never challenged: it uses the Free tier. The `/logs` route of an [instance](ref:instance) reads its token from `X-Logs-Token` and sends no challenge. The `code` field is listed in the [error codes](ref:index#error-codes).",
+                        fr: "La réponse porte l'en-tête `WWW-Authenticate: Bearer`, lisible par un script de navigateur car il est exposé par CORS, et `GET /auth` répond de la même façon. Une requête sans token n'est jamais contestée : elle utilise l'offre Gratuit. La route `/logs` d'une [instance](ref:instance) lit son token dans `X-Logs-Token` et n'envoie aucun challenge. Le champ `code` est décrit dans les [codes d'erreur](ref:index#error-codes).",
+                    },
                 },
             ],
         },

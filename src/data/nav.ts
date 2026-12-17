@@ -1205,7 +1205,7 @@ export const NAV: Nav = {
             title: { en: "Authentication", fr: "Authentification" },
             kind: "article",
             methods: [],
-            updated: "2026-12-10",
+            updated: "2026-12-17",
         },
         avatar: {
             title: { en: "Avatar Generation", fr: "Génération d'avatars" },
