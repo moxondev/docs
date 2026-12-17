@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/validate` endpoint checks a `value` against a `type`: `luhn` for card numbers, `iban` or `email`. It returns a `valid` boolean, plus the `country` of an IBAN.",
         fr: "L'endpoint `/validate` vérifie une `value` selon son `type` : `luhn` pour les numéros de carte, `iban` ou `email`. Il retourne un booléen `valid`, et le `country` d'un IBAN.",
     },
-    updated: "2026-12-10",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -167,16 +167,24 @@ export const page: Page = {
                         {
                             message: "Please provide a valid type (?type={luhn|iban|email})",
                             description: {
-                                en: "The `type` parameter is missing or invalid",
-                                fr: "Le paramètre `type` est manquant ou invalide",
+                                en: "The `type` parameter is absent or empty (`missing_parameter`)",
+                                fr: "Le paramètre `type` est absent ou vide (`missing_parameter`)",
                             },
                             status: 400,
                         },
                         {
-                            message: "A value is required",
+                            message: "Please provide a valid type (?type={luhn|iban|email})",
                             description: {
-                                en: "The `value` parameter is missing",
-                                fr: "Le paramètre `value` est manquant",
+                                en: "The `type` value is not one of `luhn`, `iban` and `email` (`invalid_parameter`)",
+                                fr: "La valeur de `type` n'est ni `luhn`, ni `iban`, ni `email` (`invalid_parameter`)",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message: "Please provide a value (&value={value})",
+                            description: {
+                                en: "The `value` parameter is absent or empty (`invalid_parameter`). It is checked after `type`, so an unknown `type` is reported first",
+                                fr: "Le paramètre `value` est absent ou vide (`invalid_parameter`). Il est vérifié après `type` : un `type` inconnu est donc signalé en premier",
                             },
                             status: 400,
                         },

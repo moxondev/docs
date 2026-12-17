@@ -1638,7 +1638,7 @@ export const NAV: Nav = {
             title: { en: "Validate", fr: "Validation" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-12-10",
+            updated: "2026-12-17",
         },
     },
 };
