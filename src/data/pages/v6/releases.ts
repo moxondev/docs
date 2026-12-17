@@ -1,6 +1,290 @@
 import type { Page } from "@/types/content";
 
 export const releases: Record<string, Page> = {
+    "6.5.0": {
+        version: "v6",
+        id: "changelog/6.5.0",
+        kind: "release",
+        title: { en: "6.5.0", fr: "6.5.0" },
+        updated: "2026-12-17",
+        release: {
+            version: "6.5.0",
+            url: "https://github.com/moxondev/api/releases/tag/6.5.0",
+            summary: {
+                en: "New `/contrast` endpoint, error `code` in `v6`, a shared limiter, stricter limits, no `edge` image.",
+                fr: "Nouvel endpoint `/contrast`, `code` d'erreur en `v6`, limiteur partagé, limites strictes, plus d'image `edge`.",
+            },
+        },
+        sections: [
+            { id: "", blocks: [] },
+            {
+                id: "api",
+                level: 2,
+                title: { en: "API", fr: "API" },
+                blocks: [],
+            },
+            {
+                id: "endpoints",
+                level: 3,
+                title: { en: "Endpoints", fr: "Endpoints" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "New **[GET /contrast](ref:contrast)** in `v6`: it computes the WCAG contrast ratio of two colors. `fg` and `bg` are both required and take `6` hexadecimal digits, with or without the `#` (written `%23` in a URL) and in any case; a three-digit color is refused, as in `/color`. It answers the two colors as `#rrggbb`, the `ratio`, from `1` to `21`, and the levels it reaches: `aa` and `aaa`, each with `normal` and `large`, and `ui`.",
+                                fr: "Nouveau **[GET /contrast](ref:contrast)** en `v6` : il calcule le ratio de contraste WCAG de deux couleurs. `fg` et `bg` sont obligatoires et prennent `6` chiffres hexadécimaux, avec ou sans `#` (écrit `%23` dans une URL) et en majuscules ou en minuscules ; une couleur de trois chiffres est refusée, comme dans `/color`. Il répond les deux couleurs au format `#rrggbb`, le `ratio`, de `1` à `21`, et les niveaux atteints : `aa` et `aaa`, chacun avec `normal` et `large`, et `ui`.",
+                            },
+                            {
+                                en: "The `ratio` is truncated to two decimals, never rounded, and the levels are tested on the exact ratio: `aa.normal` needs `4.5`, `aa.large` `3`, `aaa.normal` `7`, `aaa.large` `4.5` and `ui` `3`. A ratio shown as `4.49` therefore never passes `aa.normal`.",
+                                fr: "Le `ratio` est tronqué à deux décimales, jamais arrondi, et les niveaux sont testés sur le ratio exact : `aa.normal` demande `4.5`, `aa.large` `3`, `aaa.normal` `7`, `aaa.large` `4.5` et `ui` `3`. Un ratio affiché `4.49` ne passe donc jamais `aa.normal`.",
+                            },
+                            {
+                                en: "A missing color answers `400` with `Please provide a foreground color (?fg=#767676)` or `Please provide a background color (&bg=#ffffff)`, an invalid one with `Invalid HEX color (use #RRGGBB)`. `v4` and `v5` do not have `/contrast` and answer `404` with `Endpoint not available in v4.` or `Endpoint not available in v5.`.",
+                                fr: "Une couleur absente répond `400` avec `Please provide a foreground color (?fg=#767676)` ou `Please provide a background color (&bg=#ffffff)`, une couleur invalide avec `Invalid HEX color (use #RRGGBB)`. La `v4` et la `v5` n'ont pas `/contrast` et répondent `404` avec `Endpoint not available in v4.` ou `Endpoint not available in v5.`.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "errors",
+                level: 3,
+                title: { en: "Errors", fr: "Erreurs" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "**A `code` in the error body**: a `v6` error now has a fourth field after `message`, `error` and `status`, a stable name for the failure that can be compared, unlike the text of `error`. The `15` codes are listed in **[Error Handling](ref:index#error-codes)**. No message and no status changed, except that a `415` is now titled `Unsupported Media Type` instead of `Error`: a client that reads only `message`, `error` and `status` keeps working. The bodies of `v4` and `v5` carry no `code` and are otherwise unchanged.",
+                                fr: "**Un `code` dans le corps d'erreur** : une erreur `v6` a désormais un quatrième champ après `message`, `error` et `status`, un nom stable de l'erreur qu'on peut comparer, contrairement au texte de `error`. Les `15` codes sont listés dans **[Gestion des erreurs](ref:index#error-codes)**. Aucun message ni aucun statut n'a changé, sauf qu'un `415` a désormais pour titre `Unsupported Media Type` au lieu de `Error` : un client qui ne lit que `message`, `error` et `status` continue de fonctionner. Les corps de la `v4` et de la `v5` ne portent pas de `code` et sont par ailleurs inchangés.",
+                            },
+                            {
+                                en: "**Unknown version**: a request whose version does not exist, such as `/v9/foo`, is answered in the `v6` format, with the code `version_not_found`.",
+                                fr: "**Version inconnue** : une requête dont la version n'existe pas, comme `/v9/foo`, reçoit une réponse au format `v6`, avec le code `version_not_found`.",
+                            },
+                            {
+                                en: "**Status titles**: `message` now names `403` `Forbidden`, `409` `Conflict`, `415` `Unsupported Media Type`, `422` `Unprocessable Entity`, `502` `Bad Gateway`, `503` `Service Unavailable` and `504` `Gateway Timeout`, on every version, in addition to the seven it already named. Any other status is titled `Error`. No endpoint answers `403`, `409`, `422`, `502`, `503` or `504` today.",
+                                fr: "**Titres des statuts** : `message` nomme désormais `403` `Forbidden`, `409` `Conflict`, `415` `Unsupported Media Type`, `422` `Unprocessable Entity`, `502` `Bad Gateway`, `503` `Service Unavailable` et `504` `Gateway Timeout`, sur toutes les versions, en plus des sept qu'il nommait déjà. Tout autre statut a pour titre `Error`. Aucun endpoint ne répond `403`, `409`, `422`, `502`, `503` ni `504` aujourd'hui.",
+                            },
+                            {
+                                en: "**Request bodies**: in `v6`, the failures of the body parser are named, with its own message kept. A body that is not valid JSON answers `400` with `malformed_body`, a body over `10` KB answers `413` with `payload_too_large`, and an unsupported charset or content encoding answers `415` with `unsupported_media_type`.",
+                                fr: "**Corps de requête** : en `v6`, les échecs de la lecture du corps sont nommés, avec le message de l'analyseur conservé. Un corps qui n'est pas du JSON valide répond `400` avec `malformed_body`, un corps de plus de `10` Ko répond `413` avec `payload_too_large`, et un jeu de caractères ou un encodage de contenu non pris en charge répond `415` avec `unsupported_media_type`.",
+                            },
+                            {
+                                en: "**Options of three endpoints**: for the `method` of **[/algorithms](ref:algorithms)**, the `operation` of **[/matrix](ref:matrix)** and the `type` of **[/validate](ref:validate)**, in `v6`, an absent option now answers `missing_parameter` and an unknown one `invalid_parameter`. The text and the `400` status are the same in both cases, on every version.",
+                                fr: "**Options de trois endpoints** : pour le `method` de **[/algorithms](ref:algorithms)**, l'`operation` de **[/matrix](ref:matrix)** et le `type` de **[/validate](ref:validate)**, en `v6`, une option absente répond désormais `missing_parameter` et une option inconnue `invalid_parameter`. Le texte et le statut `400` sont les mêmes dans les deux cas, sur toutes les versions.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "limits",
+                level: 3,
+                title: { en: "Rate limits", fr: "Limites de débit" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "**Counting**: the HTTP rate limiter now counts with [`@moxon/limiter`](https://github.com/moxondev/limiter). The headers and the messages are the same. The per-user limits of **[/chat](ref:chat)** and **[/tic-tac-toe](ref:tic-tac-toe)**, `50` calls per `10` seconds for a username, are not part of it and stay as they were.",
+                                fr: "**Comptage** : le limiteur HTTP compte désormais avec [`@moxon/limiter`](https://github.com/moxondev/limiter). Les en-têtes et les messages sont les mêmes. Les limites par utilisateur de **[/chat](ref:chat)** et de **[/tic-tac-toe](ref:tic-tac-toe)**, `50` appels par `10` secondes pour un nom d'utilisateur, n'en font pas partie et restent ce qu'elles étaient.",
+                            },
+                            {
+                                en: "**Burst refusal**: the `429` `Too many requests, please slow down.` now sends the exact wait in `Retry-After`, from `1` to `10` seconds instead of always `10`, and the three `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers of your hourly quota. The refused request is not counted in that quota. See **[Authentication](ref:authentication#rate-limit-headers)**.",
+                                fr: "**Refus de burst** : le `429` `Too many requests, please slow down.` envoie désormais l'attente exacte dans `Retry-After`, de `1` à `10` secondes au lieu de toujours `10`, et les trois en-têtes `X-RateLimit-Limit`, `X-RateLimit-Remaining` et `X-RateLimit-Reset` de votre quota horaire. La requête refusée n'est pas comptée dans ce quota. Voir **[Authentification](ref:authentication#rate-limit-headers)**.",
+                            },
+                            {
+                                en: "**Codes**: in `v6`, each refusal of the limiter has its own `code`: `invalid_token` for the `401`, then `rate_limit_burst`, `rate_limit_hourly`, `rate_limit_global` and `rate_limit_network` for the `429`.",
+                                fr: "**Codes** : en `v6`, chaque refus du limiteur a son propre `code` : `invalid_token` pour le `401`, puis `rate_limit_burst`, `rate_limit_hourly`, `rate_limit_global` et `rate_limit_network` pour les `429`.",
+                            },
+                            {
+                                en: "**Strict variables**: `DEFAULT_LIMIT`, `ADVANCED_LIMIT`, `PRO_LIMIT`, `BUSINESS_LIMIT`, `GLOBAL_LIMIT` and the four `_BURST` variables must be made of digits only once trimmed. A value such as `2k` or `1.5e3` now stops the instance instead of being read as `2` or `1`. An unset, empty or blank variable still gives its default, and `PORT` is read as before.",
+                                fr: "**Variables strictes** : `DEFAULT_LIMIT`, `ADVANCED_LIMIT`, `PRO_LIMIT`, `BUSINESS_LIMIT`, `GLOBAL_LIMIT` et les quatre variables `_BURST` ne doivent contenir que des chiffres une fois les espaces retirés. Une valeur comme `2k` ou `1.5e3` arrête désormais l'instance au lieu d'être lue comme `2` ou `1`. Une variable absente, vide ou blanche donne toujours sa valeur par défaut, et `PORT` est lu comme avant.",
+                            },
+                            {
+                                en: "**Startup check**: every plan is checked when the instance starts. A limit must be an integer from `1` to `2251799813685247`, a burst an integer of `1` or more and `GLOBAL_LIMIT` a safe integer. Otherwise the instance stops and names the variable, for example `PRO_BURST must be an integer of 1 or more, got 0.`. See **[Instance](ref:instance)**.",
+                                fr: "**Contrôle au démarrage** : chaque offre est vérifiée au démarrage de l'instance. Une limite doit être un entier de `1` à `2251799813685247`, un burst un entier de `1` ou plus et `GLOBAL_LIMIT` un entier sûr. Sinon l'instance s'arrête et nomme la variable, par exemple `PRO_BURST must be an integer of 1 or more, got 0.`. Voir **[Instance](ref:instance)**.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "headers",
+                level: 3,
+                title: { en: "Headers", fr: "En-têtes" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "**`X-Robots-Tag: noindex`** is sent on every answer, errors, `/robots.txt` and `/favicon.ico` included. It asks the search engines that honor it not to index the answers of the API. It is a request to crawlers, not an access control, and it changes no status, body, quota or CORS behaviour for callers.",
+                                fr: "**`X-Robots-Tag: noindex`** est envoyé sur chaque réponse, erreurs, `/robots.txt` et `/favicon.ico` compris. Il demande aux moteurs de recherche qui le respectent de ne pas indexer les réponses de l'API. C'est une demande faite aux robots, pas un contrôle d'accès, et il ne change ni statut, ni corps, ni quota, ni comportement CORS pour les appelants.",
+                            },
+                            {
+                                en: "**`X-Powered-By`** is no longer sent.",
+                                fr: "**`X-Powered-By`** n'est plus envoyé.",
+                            },
+                            {
+                                en: "**`Allow`**: a `GET` on an endpoint that only accepts `POST` answers `405` with `Allow: POST, OPTIONS`.",
+                                fr: "**`Allow`** : un `GET` sur un endpoint qui n'accepte que `POST` répond `405` avec `Allow: POST, OPTIONS`.",
+                            },
+                            {
+                                en: "**`WWW-Authenticate`**: the `401` `Invalid token.` of a bearer token that is not known now sends `WWW-Authenticate: Bearer`. `/logs` does not, because its token travels in `X-Logs-Token`, not in `Authorization`.",
+                                fr: "**`WWW-Authenticate`** : le `401` `Invalid token.` d'un jeton bearer inconnu envoie désormais `WWW-Authenticate: Bearer`. `/logs` ne l'envoie pas, car son jeton passe par `X-Logs-Token` et non par `Authorization`.",
+                            },
+                            {
+                                en: "**CORS**: `Access-Control-Expose-Headers` now also lists `Allow` and `WWW-Authenticate`, after `X-Captcha-Text`, `X-Captcha-Token`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` and `Retry-After`, so that scripts running in a browser can read them.",
+                                fr: "**CORS** : `Access-Control-Expose-Headers` liste désormais aussi `Allow` et `WWW-Authenticate`, après `X-Captcha-Text`, `X-Captcha-Token`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` et `Retry-After`, pour que les scripts exécutés dans un navigateur puissent les lire.",
+                            },
+                            {
+                                en: "These headers are sent on `v4`, `v5` and `v6` alike. Only the `code` of the error body is specific to `v6`.",
+                                fr: "Ces en-têtes sont envoyés sur la `v4`, la `v5` et la `v6`. Seul le `code` du corps d'erreur est propre à la `v6`.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "server",
+                level: 3,
+                title: { en: "Server", fr: "Serveur" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "**`GET /favicon.ico`** answers an empty `204` with `Cache-Control: public, max-age=86400`. It is answered before the rate limiter, so it costs no quota and carries no `X-RateLimit-*` header.",
+                                fr: "**`GET /favicon.ico`** répond un `204` vide avec `Cache-Control: public, max-age=86400`. Il est servi avant le limiteur de débit : il ne coûte aucun quota et ne porte aucun en-tête `X-RateLimit-*`.",
+                            },
+                            {
+                                en: "**Request log**: the `platform` of an entry, taken from `Sec-CH-UA-Platform`, keeps at most `64` characters, once its quotes are removed. See **[Instance](ref:instance)**.",
+                                fr: "**Journal des requêtes** : la `platform` d'une entrée, tirée de `Sec-CH-UA-Platform`, garde au plus `64` caractères, une fois ses guillemets retirés. Voir **[Instance](ref:instance)**.",
+                            },
+                            {
+                                en: "**Inherited names**: a version such as `constructor` now answers `404` with `Invalid API version (constructor).`, like any other version that does not exist.",
+                                fr: "**Noms hérités** : une version comme `constructor` répond désormais `404` avec `Invalid API version (constructor).`, comme toute autre version qui n'existe pas.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "manifest",
+                level: 3,
+                title: { en: "Manifest", fr: "Manifest" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "The **[manifest](ref:manifest)** export now lists **43 entries** for **42 endpoints**: `contrast` is declared, in the `images` category, from `v6`, with `fg` and `bg` as required parameters.",
+                                fr: "L'export **[manifest](ref:manifest)** compte désormais **43 entrées** pour **42 endpoints** : `contrast` y est déclaré, dans la catégorie `images`, à partir de la `v6`, avec `fg` et `bg` comme paramètres obligatoires.",
+                            },
+                            {
+                                en: "`method` of `algorithms`, `operation` of `matrix` and `type` of `validate` are now declared `required`, with their `missing` text. That text is also the one sent for an unknown value, with the code `invalid_parameter`. The manifest stays *experimental*.",
+                                fr: "`method` de `algorithms`, `operation` de `matrix` et `type` de `validate` sont désormais déclarés `required`, avec leur texte `missing`. Ce texte est aussi celui renvoyé pour une valeur inconnue, avec le code `invalid_parameter`. Le manifest reste *expérimental*.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "docker",
+                level: 3,
+                title: { en: "Docker", fr: "Docker" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "**The `edge` tag is gone**: the image `ghcr.io/moxondev/api` is now published for releases only, no longer on every change of the default branch. Its tags are `6.5.0`, `6.5` and `6`, which follow the releases, and `latest`. See **[Instance](ref:instance)**.",
+                                fr: "**Le tag `edge` disparaît** : l'image `ghcr.io/moxondev/api` n'est plus publiée que pour les versions, et plus à chaque changement de la branche par défaut. Ses tags sont `6.5.0`, `6.5` et `6`, qui suivent les versions, et `latest`. Voir **[Instance](ref:instance)**.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "package",
+                level: 3,
+                title: { en: "Package", fr: "Paquet" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "New **`contrast`** export, available from `@moxon/api/v6` and from the package root, which resolves to it: it takes two colors and returns the same object as the HTTP answer. It throws an `Error` with `Invalid HEX color (use #RRGGBB)` for an invalid color. `@moxon/api/v4` and `@moxon/api/v5` do not export it.",
+                                fr: "Nouvel export **`contrast`**, disponible depuis `@moxon/api/v6` et depuis la racine du paquet, qui y mène : il prend deux couleurs et renvoie le même objet que la réponse HTTP. Il lève une `Error` avec `Invalid HEX color (use #RRGGBB)` pour une couleur invalide. `@moxon/api/v4` et `@moxon/api/v5` ne l'exportent pas.",
+                            },
+                            {
+                                en: "`@moxon/limiter` `1.1.0` is a new dependency: it counts the requests of the rate limiter. `@20syldev/logger.ts` goes to `1.1.0`.",
+                                fr: "`@moxon/limiter` `1.1.0` est une nouvelle dépendance : elle compte les requêtes du limiteur de débit. `@20syldev/logger.ts` passe en `1.1.0`.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "documentation",
+                level: 2,
+                title: { en: "Documentation", fr: "Documentation" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "The new **[Contrast](ref:contrast)** page documents the parameters, the levels it tests, the fields of the answer and every error message, with a Try panel.",
+                                fr: "La nouvelle page **[Contraste](ref:contrast)** documente les paramètres, les niveaux testés, les champs de la réponse et chaque message d'erreur, avec un panneau Try.",
+                            },
+                            {
+                                en: "The **[Getting Started](ref:index#error-handling)** page: Error Handling gets the table of the `15` error codes, the status titles and the headers every answer may carry, and the list of `429` messages in Rate Limiting is corrected.",
+                                fr: "La page **[Commencer](ref:index#error-handling)** : Gestion des erreurs reçoit la table des `15` codes d'erreur, les titres des statuts et les en-têtes que peut porter une réponse, et la liste des messages `429` de Limitation de débit est corrigée.",
+                            },
+                            {
+                                en: "The **[Authentication](ref:authentication)** page describes the `Bearer` challenge of the `401`, the burst `429` and where the quota headers are sent.",
+                                fr: "La page **[Authentification](ref:authentication)** décrit le challenge `Bearer` du `401`, le `429` de burst et les réponses qui portent les en-têtes de quota.",
+                            },
+                            {
+                                en: "The **[Instance](ref:instance)** page states the rules of the limit and burst variables and the startup check, the cut of the `platform` and the Docker tags.",
+                                fr: "La page **[Instance](ref:instance)** énonce les règles des variables de limite et de burst et le contrôle au démarrage, la coupe de la `platform` et les tags Docker.",
+                            },
+                            {
+                                en: "The **[Manifest](ref:manifest)** page counts `43` entries for `42` endpoints, lists `contrast` in Images and says which option parameters are required.",
+                                fr: "La page **[Manifest](ref:manifest)** compte `43` entrées pour `42` endpoints, liste `contrast` dans Images et indique quels paramètres d'option sont obligatoires.",
+                            },
+                            {
+                                en: "The **[API Information](ref:infos)** page announces `58` endpoints.",
+                                fr: "La page **[Informations sur l'API](ref:infos)** annonce `58` endpoints.",
+                            },
+                            {
+                                en: "The errors tables of **[Algorithms](ref:algorithms)**, **[Matrix](ref:matrix)** and **[Validate](ref:validate)** now tell an absent option from an unknown one.",
+                                fr: "Les tableaux d'erreurs d'**[Algorithmes](ref:algorithms)**, de **[Matrix](ref:matrix)** et de **[Validation](ref:validate)** distinguent désormais une option absente d'une option inconnue.",
+                            },
+                            {
+                                en: "The errors tables of **[Chat Clear](ref:chat/clear)** and **[Private Chat](ref:chat/private)** now give the exact message of the per-user limit, `Rate limit exceeded. Try again in X seconds.`.",
+                                fr: "Les tableaux d'erreurs de **[Chat Effacer](ref:chat/clear)** et du **[Chat Privé](ref:chat/private)** donnent désormais le message exact de la limite par utilisateur, `Rate limit exceeded. Try again in X seconds.`.",
+                            },
+                            {
+                                en: "The errors table of **[Matrix](ref:matrix)** gives the exact messages of the API, including those of `scalar` and `identity`.",
+                                fr: "Le tableau d'erreurs de **[Matrix](ref:matrix)** donne les messages exacts de l'API, dont ceux de `scalar` et d'`identity`.",
+                            },
+                            {
+                                en: "The **[Color Generation](ref:color)** and **[Palette](ref:palette)** pages link to **[Contrast](ref:contrast)**.",
+                                fr: "Les pages **[Génération de couleur](ref:color)** et **[Palette](ref:palette)** renvoient vers **[Contraste](ref:contrast)**.",
+                            },
+                            {
+                                en: "The catalogue now lists `51` endpoints, `9` of them in Images.",
+                                fr: "Le catalogue compte désormais `51` endpoints, dont `9` dans Images.",
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
     "6.4.0": {
         version: "v6",
         id: "changelog/6.4.0",

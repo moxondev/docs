@@ -1305,6 +1305,16 @@ export const NAV: Nav = {
                 fr: "Image Docker publique, 41 endpoints déclarés dans le manifest, texte de /badge plus strict.",
             },
         },
+        "changelog/6.5.0": {
+            title: { en: "6.5.0", fr: "6.5.0" },
+            kind: "release",
+            methods: [],
+            updated: "2026-12-17",
+            summary: {
+                en: "New /contrast endpoint, error code in v6, a shared limiter, stricter limits, no edge image.",
+                fr: "Nouvel endpoint /contrast, code d'erreur en v6, limiteur partagé, limites strictes, plus d'image edge.",
+            },
+        },
         chart: {
             title: { en: "Chart", fr: "Chart" },
             kind: "endpoint",
