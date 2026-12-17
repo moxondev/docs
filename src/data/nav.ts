@@ -1473,7 +1473,7 @@ export const NAV: Nav = {
             title: { en: "Matrix", fr: "Matrix" },
             kind: "endpoint",
             methods: ["post"],
-            updated: "2026-09-12",
+            updated: "2026-12-17",
         },
         otp: {
             title: { en: "OTP", fr: "OTP" },

@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/matrix` endpoint performs mathematical operations on matrices. It supports arithmetic, scalar multiplication, transposition, and linear algebra operations on up to 20×20 matrices.",
         fr: "L'endpoint `/matrix` effectue des opérations mathématiques sur des matrices. Il supporte l'arithmétique, la multiplication scalaire, la transposition et les opérations d'algèbre linéaire sur des matrices allant jusqu'à 20×20.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-17",
     operations: [
         {
             id: "default",
@@ -278,23 +278,41 @@ export const page: Page = {
                     type: "errors",
                     rows: [
                         {
-                            message: "Please provide a valid operation",
+                            message:
+                                "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
                             description: {
-                                en: "The `operation` parameter is missing or invalid. Valid values: `add`, `subtract`, `multiply`, `scalar`, `transpose`, `determinant`, `inverse`, `identity`",
-                                fr: "Le paramètre `operation` est manquant ou invalide. Valeurs valides : `add`, `subtract`, `multiply`, `scalar`, `transpose`, `determinant`, `inverse`, `identity`",
+                                en: "The `operation` parameter is absent or empty (`missing_parameter`)",
+                                fr: "Le paramètre `operation` est absent ou vide (`missing_parameter`)",
                             },
                             status: 400,
                         },
                         {
-                            message: "Matrix must be a non-empty 2D array",
+                            message:
+                                "Please provide a valid operation (?operation=add|subtract|multiply|scalar|transpose|determinant|inverse|identity)",
                             description: {
-                                en: "The matrix is missing or malformed",
-                                fr: "La matrice est manquante ou malformée",
+                                en: "The `operation` value is unknown (`invalid_parameter`). Valid values: `add`, `subtract`, `multiply`, `scalar`, `transpose`, `determinant`, `inverse`, `identity`",
+                                fr: "La valeur de `operation` est inconnue (`invalid_parameter`). Valeurs valides : `add`, `subtract`, `multiply`, `scalar`, `transpose`, `determinant`, `inverse`, `identity`",
                             },
                             status: 400,
                         },
                         {
-                            message: "All rows must have the same length",
+                            message: "Field 'matrix' must be a non-empty 2D array",
+                            description: {
+                                en: "The `matrix` field (or `matrix2` for `add`, `subtract` and `multiply`) is missing or malformed",
+                                fr: "Le champ `matrix` (ou `matrix2` pour `add`, `subtract` et `multiply`) est manquant ou malformé",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message: "Field 'matrix' rows must be non-empty",
+                            description: {
+                                en: "A row of the matrix is empty",
+                                fr: "Une ligne de la matrice est vide",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message: "All rows in 'matrix' must have the same length",
                             description: {
                                 en: "The matrix rows are not uniform",
                                 fr: "Les lignes de la matrice ne sont pas uniformes",
@@ -302,7 +320,7 @@ export const page: Page = {
                             status: 400,
                         },
                         {
-                            message: "Matrix values must be finite numbers",
+                            message: "Field 'matrix' must contain finite numbers only",
                             description: {
                                 en: "The matrix contains non-numeric values",
                                 fr: "La matrice contient des valeurs non numériques",
@@ -310,7 +328,7 @@ export const page: Page = {
                             status: 400,
                         },
                         {
-                            message: "Matrix exceeds maximum size of 20×20",
+                            message: "Matrix dimensions cannot exceed 20×20",
                             description: {
                                 en: "The matrix is larger than 20×20",
                                 fr: "La matrice dépasse 20×20",
@@ -326,26 +344,52 @@ export const page: Page = {
                             status: 400,
                         },
                         {
-                            message: "Matrix dimensions incompatible for multiplication",
+                            message:
+                                "Cannot multiply: columns of first matrix (N) must equal rows of second (M)",
                             description: {
-                                en: "Column count of A ≠ row count of B",
-                                fr: "Nombre de colonnes de A ≠ nombre de lignes de B",
+                                en: "Column count of A ≠ row count of B, N and M being the two counts",
+                                fr: "Nombre de colonnes de A ≠ nombre de lignes de B, N et M étant les deux nombres",
                             },
                             status: 400,
                         },
                         {
-                            message: "Matrix must be square",
+                            message: "Operation 'determinant' requires a square matrix",
                             description: {
-                                en: "Operation requires a square matrix",
-                                fr: "L'opération nécessite une matrice carrée",
+                                en: "`determinant` and `inverse` need a square matrix, the message names the operation",
+                                fr: "`determinant` et `inverse` nécessitent une matrice carrée, le message nomme l'opération",
                             },
                             status: 400,
                         },
                         {
-                            message: "Matrix is singular and cannot be inverted",
+                            message: "Matrix is singular (determinant is 0)",
                             description: {
                                 en: "The matrix has no inverse",
                                 fr: "La matrice n'est pas inversible",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message: "Field 'scalar' must be a finite number",
+                            description: {
+                                en: "`scalar`: the `scalar` field is missing or not a number",
+                                fr: "`scalar` : le champ `scalar` est manquant ou n'est pas un nombre",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message:
+                                "Field 'scalar' must be a positive integer for the identity operation",
+                            description: {
+                                en: "`identity`: the `scalar` field is the size of the matrix",
+                                fr: "`identity` : le champ `scalar` est la taille de la matrice",
+                            },
+                            status: 400,
+                        },
+                        {
+                            message: "Identity size cannot exceed 20",
+                            description: {
+                                en: "`identity`: the size is larger than 20",
+                                fr: "`identity` : la taille dépasse 20",
                             },
                             status: 400,
                         },
