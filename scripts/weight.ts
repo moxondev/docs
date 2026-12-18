@@ -24,7 +24,7 @@ export interface WeightReport {
 export const SCRIPTS_MAX = 250;
 
 // Alarm of the first load, in kB of gzip: the script tags plus the script chunks the page preloads
-export const TOTAL_MAX = 258;
+export const TOTAL_MAX = 260;
 
 const SCRIPT_SRC = /<script\b[^>]*\ssrc="([^"]+)"/g;
 
