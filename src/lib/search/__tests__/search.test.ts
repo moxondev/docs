@@ -59,7 +59,6 @@ const FIRST_HITS: readonly [string, Lang, SearchDoc["k"], string][] = [
     ["uuid", "fr", "endpoint", "/fr/v6/uuid/"],
     ["password", "en", "endpoint", "/v6/password/"],
     ["/tic-tac-toe", "en", "endpoint", "/v6/tic-tac-toe/"],
-    ["count", "en", "param", "/v6/password/"],
     ["429", "en", "error", "/v6/chat/"],
 ];
 
@@ -309,6 +308,13 @@ describe("ranking and full-text recall", () => {
             assert.equal(first.u, page);
         });
     }
+
+    test(`"count" opens a parameter row first, whichever page declares it`, () => {
+        const [first] = run("count", "en");
+        assert.ok(first, "a result");
+        assert.equal(first.k, "param");
+        assert.equal(first.h, "p-count");
+    });
 
     test(`"400" lists the 400 errors only`, () => {
         const hits = run("400", "en");
