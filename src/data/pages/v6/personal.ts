@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/personal` endpoint generates random information about a person. Name, email, location, phone number, profession and much more are generated. This endpoint does not require any options.",
         fr: "L'endpoint `/personal` génère des informations aléatoires sur une personne. Nom, email, localisation, numéro de téléphone, profession et bien plus sont générés. Cet endpoint ne nécessite aucune option.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-18",
     operations: [{ id: "default", method: "get", path: "/personal", try: true, params: [] }],
     sections: [
         { id: "", blocks: [{ type: "endpoint", op: "default" }] },
@@ -213,6 +213,26 @@ export const page: Page = {
                             },
                         ],
                     },
+                },
+            ],
+        },
+        {
+            id: "related-endpoints",
+            level: 2,
+            title: { en: "Related Endpoints", fr: "Endpoints associés" },
+            blocks: [
+                {
+                    type: "related",
+                    items: [
+                        {
+                            label: "",
+                            to: "plate",
+                            description: {
+                                en: "Fake or probable licence plates of five countries",
+                                fr: "Plaques d'immatriculation fictives ou probables de cinq pays",
+                            },
+                        },
+                    ],
                 },
             ],
         },

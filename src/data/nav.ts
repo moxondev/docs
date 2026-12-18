@@ -1181,7 +1181,7 @@ export const NAV: Nav = {
             title: { en: "Address Generation", fr: "Génération d'adresses" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-18",
         },
         agent: {
             title: { en: "User-Agent Parser", fr: "Analyse de User-Agent" },
@@ -1510,7 +1510,7 @@ export const NAV: Nav = {
             },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-09-12",
+            updated: "2026-12-18",
         },
         placeholder: {
             title: { en: "Placeholder", fr: "Placeholder" },

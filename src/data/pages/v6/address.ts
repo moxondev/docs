@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/address` endpoint generates one or more fictional postal addresses for a given country. Each address includes a street, city, zip code, region, and country name. If no country is specified, one is picked at random.",
         fr: "L'endpoint `/address` génère une ou plusieurs adresses postales fictives pour un pays donné. Chaque adresse inclut une rue, une ville, un code postal, une région et un pays. Si aucun pays n'est spécifié, l'un d'eux est choisi aléatoirement.",
     },
-    updated: "2026-09-12",
+    updated: "2026-12-18",
     operations: [
         {
             id: "default",
@@ -228,6 +228,26 @@ export const page: Page = {
                                 fr: "Le paramètre `count` n'est pas un nombre valide",
                             },
                             status: 400,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            id: "related-endpoints",
+            level: 2,
+            title: { en: "Related Endpoints", fr: "Endpoints associés" },
+            blocks: [
+                {
+                    type: "related",
+                    items: [
+                        {
+                            label: "",
+                            to: "plate",
+                            description: {
+                                en: "Fake or probable licence plates of five countries",
+                                fr: "Plaques d'immatriculation fictives ou probables de cinq pays",
+                            },
                         },
                     ],
                 },
