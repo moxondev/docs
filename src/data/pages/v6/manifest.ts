@@ -7,10 +7,10 @@ export const page: Page = {
     status: "experimental",
     title: { en: "Manifest", fr: "Manifest" },
     lead: {
-        en: "The **`@moxon/api/manifest`** subpath of the [npm package](ref:index#using-the-npm-package) describes 42 HTTP endpoints as data: method, path, category, versions served, parameters and a request example. It is meant for tools that document or call the API, such as a documentation sidebar, parameter lists or a playground.",
-        fr: "Le sous-chemin **`@moxon/api/manifest`** du [paquet npm](ref:index#using-the-npm-package) décrit 42 endpoints HTTP sous forme de données : méthode, chemin, catégorie, versions servies, paramètres et exemple de requête. Il s'adresse aux outils qui documentent ou appellent l'API, comme une barre latérale de documentation, des listes de paramètres ou un playground.",
+        en: "The **`@moxon/api/manifest`** subpath of the [npm package](ref:index#using-the-npm-package) describes 43 HTTP endpoints as data: method, path, category, versions served, parameters and a request example. It is meant for tools that document or call the API, such as a documentation sidebar, parameter lists or a playground.",
+        fr: "Le sous-chemin **`@moxon/api/manifest`** du [paquet npm](ref:index#using-the-npm-package) décrit 43 endpoints HTTP sous forme de données : méthode, chemin, catégorie, versions servies, paramètres et exemple de requête. Il s'adresse aux outils qui documentent ou appellent l'API, comme une barre latérale de documentation, des listes de paramètres ou un playground.",
     },
-    updated: "2026-12-17",
+    updated: "2026-12-18",
     sections: [
         {
             id: "",
@@ -23,13 +23,13 @@ export const page: Page = {
                         en: [
                             {
                                 type: "p",
-                                text: "The manifest is experimental: its shape may still change in a minor version. It lists the 42 endpoints that answer plain JSON and keep no state, so it must not be mistaken for the complete list of the API: the endpoints that answer an image, keep a state or describe the API itself are not declared yet (see [Current Content](#current-content)).",
+                                text: "The manifest is experimental: its shape may still change in a minor version. It lists the 43 endpoints that answer plain JSON and keep no state, so it must not be mistaken for the complete list of the API: the endpoints that answer an image, keep a state or describe the API itself are not declared yet (see [Current Content](#current-content)).",
                             },
                         ],
                         fr: [
                             {
                                 type: "p",
-                                text: "Le manifest est expérimental : sa forme peut encore changer dans une version mineure. Il liste les 42 endpoints qui répondent en JSON simple et ne gardent aucun état, et ne doit donc pas être pris pour la liste complète de l'API : les endpoints qui répondent par une image, gardent un état ou décrivent l'API elle-même ne sont pas encore déclarés (voir [Contenu actuel](#current-content)).",
+                                text: "Le manifest est expérimental : sa forme peut encore changer dans une version mineure. Il liste les 43 endpoints qui répondent en JSON simple et ne gardent aucun état, et ne doit donc pas être pris pour la liste complète de l'API : les endpoints qui répondent par une image, gardent un état ou décrivent l'API elle-même ne sont pas encore déclarés (voir [Contenu actuel](#current-content)).",
                             },
                         ],
                     },
@@ -226,8 +226,8 @@ export const page: Page = {
                 {
                     type: "p",
                     text: {
-                        en: "The manifest has **43 entries** for **42 endpoints**: `levenshtein` appears twice, as a `get` served until v5 and as a `post` served from v6. The other endpoints appear once, by category:",
-                        fr: "Le manifest compte **43 entrées** pour **42 endpoints** : `levenshtein` y figure deux fois, en `get` servi jusqu'à la v5 et en `post` servi depuis la v6. Les autres endpoints y figurent une seule fois, par catégorie :",
+                        en: "The manifest has **44 entries** for **43 endpoints**: `levenshtein` appears twice, as a `get` served until v5 and as a `post` served from v6. The other endpoints appear once, by category:",
+                        fr: "Le manifest compte **44 entrées** pour **43 endpoints** : `levenshtein` y figure deux fois, en `get` servi jusqu'à la v5 et en `post` servi depuis la v6. Les autres endpoints y figurent une seule fois, par catégorie :",
                     },
                 },
                 {
@@ -258,7 +258,7 @@ export const page: Page = {
                         ],
                         [
                             { en: "Fake data (`fakeData`)", fr: "Données fictives (`fakeData`)" },
-                            "`address`, `credit`, `dice`, `personal`, `username`, `uuid`",
+                            "`address`, `credit`, `dice`, `personal`, `plate`, `username`, `uuid`",
                         ],
                         [
                             { en: "Network (`network`)", fr: "Réseau (`network`)" },
@@ -335,7 +335,7 @@ export const page: Page = {
                 {
                     type: "code",
                     lang: "js",
-                    text: "import { manifest } from '@moxon/api/manifest';\n\nconst servedBy = (version) =>\n    manifest.filter(\n        (entry) =>\n            (!entry.since || entry.since <= version) && (!entry.until || entry.until >= version),\n    );\n\nconsole.log(servedBy(4).length); // 26\nconsole.log(servedBy(6).length); // 42\nconsole.log(servedBy(5).find((entry) => entry.name === 'levenshtein').method); // 'get'\nconsole.log(servedBy(6).find((entry) => entry.name === 'levenshtein').method); // 'post'",
+                    text: "import { manifest } from '@moxon/api/manifest';\n\nconst servedBy = (version) =>\n    manifest.filter(\n        (entry) =>\n            (!entry.since || entry.since <= version) && (!entry.until || entry.until >= version),\n    );\n\nconsole.log(servedBy(4).length); // 26\nconsole.log(servedBy(6).length); // 43\nconsole.log(servedBy(5).find((entry) => entry.name === 'levenshtein').method); // 'get'\nconsole.log(servedBy(6).find((entry) => entry.name === 'levenshtein').method); // 'post'",
                 },
                 {
                     type: "p",

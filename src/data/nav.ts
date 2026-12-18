@@ -1477,7 +1477,7 @@ export const NAV: Nav = {
             kind: "article",
             methods: [],
             status: "experimental",
-            updated: "2026-12-17",
+            updated: "2026-12-18",
         },
         matrix: {
             title: { en: "Matrix", fr: "Matrix" },
