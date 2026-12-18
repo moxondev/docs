@@ -1315,6 +1315,16 @@ export const NAV: Nav = {
                 fr: "Nouvel endpoint /contrast, code d'erreur en v6, limiteur partagé, limites strictes, plus d'image edge.",
             },
         },
+        "changelog/6.6.0": {
+            title: { en: "6.6.0", fr: "6.6.0" },
+            kind: "release",
+            methods: [],
+            updated: "2026-12-18",
+            summary: {
+                en: "New /plate endpoint: fake and probable licence plates for five countries, in v6.",
+                fr: "Nouvel endpoint /plate : des plaques d'immatriculation fictives ou probables pour cinq pays, en v6.",
+            },
+        },
         chart: {
             title: { en: "Chart", fr: "Chart" },
             kind: "endpoint",

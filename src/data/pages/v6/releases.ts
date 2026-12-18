@@ -1,6 +1,126 @@
 import type { Page } from "@/types/content";
 
 export const releases: Record<string, Page> = {
+    "6.6.0": {
+        version: "v6",
+        id: "changelog/6.6.0",
+        kind: "release",
+        title: { en: "6.6.0", fr: "6.6.0" },
+        updated: "2026-12-18",
+        release: {
+            version: "6.6.0",
+            url: "https://github.com/moxondev/api/releases/tag/6.6.0",
+            summary: {
+                en: "New `/plate` endpoint: fake and probable licence plates for five countries, in `v6`.",
+                fr: "Nouvel endpoint `/plate` : des plaques d'immatriculation fictives ou probables pour cinq pays, en `v6`.",
+            },
+        },
+        sections: [
+            { id: "", blocks: [] },
+            {
+                id: "api",
+                level: 2,
+                title: { en: "API", fr: "API" },
+                blocks: [],
+            },
+            {
+                id: "endpoints",
+                level: 3,
+                title: { en: "Endpoints", fr: "Endpoints" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "New **[GET /plate](ref:plate)** in `v6`: it draws licence plates for five countries. `country` takes `fr`, `de`, `es`, `it` or `uk`, in any case, and `gb` as `uk`; when it is absent or empty, one country is drawn at random for the whole answer. `mode` is `fake`, the default, or `probable`, and `count` is an integer from `1` to `10`, `1` by default. No parameter is required. It answers `plates`, an array of `count` plates, each with `plate`, written with its separators, `compact`, without them, `country`, `countryCode`, `mode`, `format` and `rule`.",
+                                fr: "Nouveau **[GET /plate](ref:plate)** en `v6` : il tire des plaques d'immatriculation de cinq pays. `country` prend `fr`, `de`, `es`, `it` ou `uk`, en majuscules ou en minuscules, et `gb` comme `uk` ; absent ou vide, un pays est tiré au hasard pour toute la réponse. `mode` vaut `fake`, par défaut, ou `probable`, et `count` est un entier de `1` à `10`, `1` par défaut. Aucun paramètre n'est obligatoire. Il répond `plates`, un tableau de `count` plaques, chacune avec `plate`, écrite avec ses séparateurs, `compact`, sans eux, `country`, `countryCode`, `mode`, `format` et `rule`.",
+                            },
+                            {
+                                en: "In `fake` mode, a plate keeps the format of its country but breaks a rule that the registration authority never relaxes, so no vehicle can carry it, and `rule` names that rule. For Italy, this holds for the sequential series only: the personalised plates planned from 2028 may break the rule. In `probable` mode, a plate follows every rule and stays below the series issued so far, so it may match a real vehicle, and `rule` is `null`. The answer is random, and a batch is not checked for duplicates. Never use a `probable` plate to make a plate or to identify anyone.",
+                                fr: "En mode `fake`, une plaque garde le format de son pays mais enfreint une règle que l'autorité d'immatriculation ne lève jamais : aucun véhicule ne peut la porter, et `rule` nomme cette règle. Pour l'Italie, cela vaut pour les séries séquentielles seulement : les plaques personnalisées prévues à partir de 2028 pourront enfreindre la règle. En mode `probable`, une plaque respecte toutes les règles et reste en deçà des séries délivrées à ce jour : elle peut correspondre à un véhicule réel, et `rule` vaut `null`. La réponse est aléatoire, et un lot n'est pas vérifié pour écarter les doublons. N'utilisez jamais une plaque `probable` pour fabriquer une plaque ni pour identifier quelqu'un.",
+                            },
+                            {
+                                en: 'A parameter that is not valid answers `400` with the code `invalid_parameter` and one of these messages: `Unknown country code "xx". Supported: de, es, fr, it, uk`, `Mode must be "fake" or "probable"`, `Count must be an integer between 1 and 10`, or `Please provide a valid country (&country={code})` when `country` is given twice.',
+                                fr: 'Un paramètre invalide répond `400` avec le code `invalid_parameter` et l\'un de ces messages : `Unknown country code "xx". Supported: de, es, fr, it, uk`, `Mode must be "fake" or "probable"`, `Count must be an integer between 1 and 10`, ou `Please provide a valid country (&country={code})` quand `country` est donné deux fois.',
+                            },
+                            {
+                                en: "Nothing else changes: `v4` and `v5` do not have `/plate` and answer `404` with `Endpoint not available in v4.` or `Endpoint not available in v5.`, and no other endpoint is touched.",
+                                fr: "Rien d'autre ne change : la `v4` et la `v5` n'ont pas `/plate` et répondent `404` avec `Endpoint not available in v4.` ou `Endpoint not available in v5.`, et aucun autre endpoint n'est touché.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "manifest",
+                level: 3,
+                title: { en: "Manifest", fr: "Manifest" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "The **[manifest](ref:manifest)** export now lists **44 entries** for **43 endpoints**: `plate` is declared, in the `fakeData` category, from `v6`, with no required parameter.",
+                                fr: "L'export **[manifest](ref:manifest)** compte désormais **44 entrées** pour **43 endpoints** : `plate` y est déclaré, dans la catégorie `fakeData`, à partir de la `v6`, sans paramètre obligatoire.",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "package",
+                level: 3,
+                title: { en: "Package", fr: "Paquet" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: 'New **`plate`** export, available from `@moxon/api/v6` and from the package root, which resolves to it: it takes `country`, `count` and `mode`, and returns the same object as the HTTP answer. It throws an `Error` with the message of the HTTP `400`, such as `Unknown country code "xx". Supported: de, es, fr, it, uk`. `@moxon/api/v4` and `@moxon/api/v5` do not export it.',
+                                fr: 'Nouvel export **`plate`**, disponible depuis `@moxon/api/v6` et depuis la racine du paquet, qui y mène : il prend `country`, `count` et `mode`, et renvoie le même objet que la réponse HTTP. Il lève une `Error` avec le message du `400` HTTP, comme `Unknown country code "xx". Supported: de, es, fr, it, uk`. `@moxon/api/v4` et `@moxon/api/v5` ne l\'exportent pas.',
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: "documentation",
+                level: 2,
+                title: { en: "Documentation", fr: "Documentation" },
+                blocks: [
+                    {
+                        type: "list",
+                        items: [
+                            {
+                                en: "The new **[Licence Plate Generation](ref:plate)** page documents the parameters, the two modes, the countries, the fields of the answer, the examples and every error message, with a Try panel.",
+                                fr: "La nouvelle page **[Génération de plaques d'immatriculation](ref:plate)** documente les paramètres, les deux modes, les pays, les champs de la réponse, les exemples et chaque message d'erreur, avec un panneau Try.",
+                            },
+                            {
+                                en: "The **[Address Generation](ref:address)** and **[Personal Information Generation](ref:personal)** pages link to **[Licence Plate Generation](ref:plate)**.",
+                                fr: "Les pages **[Génération d'adresses](ref:address)** et **[Génération d'informations personnelles](ref:personal)** renvoient vers **[Génération de plaques d'immatriculation](ref:plate)**.",
+                            },
+                            {
+                                en: "The **[API Information](ref:infos)** page announces `59` endpoints.",
+                                fr: "La page **[Informations sur l'API](ref:infos)** annonce `59` endpoints.",
+                            },
+                            {
+                                en: "The **[Manifest](ref:manifest)** page counts `44` entries for `43` endpoints and lists `plate` in Fake data.",
+                                fr: "La page **[Manifest](ref:manifest)** compte `44` entrées pour `43` endpoints et liste `plate` dans Données fictives.",
+                            },
+                            {
+                                en: "The **[Instance](ref:instance)** page lists the Docker tags `6.6.0`, `6.6` and `6`.",
+                                fr: "La page **[Instance](ref:instance)** liste les tags Docker `6.6.0`, `6.6` et `6`.",
+                            },
+                            {
+                                en: "The catalogue now lists `52` endpoints, `7` of them in Fake data.",
+                                fr: "Le catalogue compte désormais `52` endpoints, dont `7` dans Données fictives.",
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
     "6.5.0": {
         version: "v6",
         id: "changelog/6.5.0",
