@@ -9,7 +9,7 @@ export const page: Page = {
         en: "The `/infos` endpoint returns the endpoint count, the latest [API](https://api.moxon.dev) version and, when set, the documentation URL, GitHub repository and creation date.",
         fr: "L'endpoint `/infos` retourne le nombre d'endpoints, la dernière version de l'[API](https://api.moxon.dev) et, si définis, l'URL de documentation, le dépôt GitHub et la date de création.",
     },
-    updated: "2026-12-17",
+    updated: "2026-12-18",
     operations: [{ id: "default", method: "get", path: "/infos", try: true, params: [] }],
     sections: [
         { id: "", blocks: [{ type: "endpoint", op: "default" }] },
@@ -90,7 +90,7 @@ export const page: Page = {
                         en: [
                             {
                                 type: "p",
-                                text: "`endpoints` counts the **distinct paths** of the requested version, whatever the method. A path shared by a `GET` and a `POST` with exactly the same form is counted once, like `/chat`. It is therefore not the number of method + path pairs: in v6, `/infos` announces 58 endpoints while 59 method + path pairs are served, because `GET /chat` and `POST /chat` count as one.",
+                                text: "`endpoints` counts the **distinct paths** of the requested version, whatever the method. A path shared by a `GET` and a `POST` with exactly the same form is counted once, like `/chat`. It is therefore not the number of method + path pairs: in v6, `/infos` announces 59 endpoints while 60 method + path pairs are served, because `GET /chat` and `POST /chat` count as one.",
                             },
                             {
                                 type: "p",
@@ -100,7 +100,7 @@ export const page: Page = {
                         fr: [
                             {
                                 type: "p",
-                                text: "`endpoints` compte les **chemins distincts** de la version demandée, toutes méthodes confondues. Un chemin partagé par un `GET` et un `POST` avec exactement la même forme n'est compté qu'une fois, comme `/chat`. Ce n'est donc pas le nombre de couples méthode + chemin : en v6, `/infos` annonce 58 endpoints alors que 59 couples méthode + chemin sont servis, parce que `GET /chat` et `POST /chat` ne comptent que pour un.",
+                                text: "`endpoints` compte les **chemins distincts** de la version demandée, toutes méthodes confondues. Un chemin partagé par un `GET` et un `POST` avec exactement la même forme n'est compté qu'une fois, comme `/chat`. Ce n'est donc pas le nombre de couples méthode + chemin : en v6, `/infos` annonce 59 endpoints alors que 60 couples méthode + chemin sont servis, parce que `GET /chat` et `POST /chat` ne comptent que pour un.",
                             },
                             {
                                 type: "p",

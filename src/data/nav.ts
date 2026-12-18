@@ -1446,7 +1446,7 @@ export const NAV: Nav = {
             title: { en: "API Information", fr: "Informations sur l'API" },
             kind: "endpoint",
             methods: ["get"],
-            updated: "2026-12-17",
+            updated: "2026-12-18",
         },
         instance: {
             title: { en: "Instance", fr: "Instance" },
