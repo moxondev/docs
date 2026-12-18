@@ -34,7 +34,7 @@ npm run check
 
 Add an `EndpointMeta` in its category, in alphabetical order: `slug` (the page id), `name` (display name), `category`, `tagline` (the catalogue line, short, both languages), `summary` (one sentence, both languages: the search and meta description), `since` (the first major that has it) and `added` (the release that first serves it, such as `"6.5.0"`; the endpoint page says "Added in 6.5.0" and the changelog of that release lists the endpoint from it, so there is no "new" mark to remove later; a release from 4.0.0 on needs its changelog page, which a test checks). The page of an endpoint with a sub-path such as `/chat/clear` is `chat/clear.ts` next to `chat.ts`, and only the parent has an entry.
 
-The home counts its endpoints from this file. `scripts/pages.ts` asserts the listed total of each category of the latest version (`LATEST_COUNTS`, 51 in 7 categories for v6): when a category gains or loses an endpoint, update that list in the same commit or the check fails with `counts`.
+The home counts its endpoints from this file. `scripts/pages.ts` asserts the listed total of each category of the latest version (`LATEST_COUNTS`, 52 in 7 categories for v6): when a category gains or loses an endpoint, update that list in the same commit or the check fails with `counts`.
 
 ### 3. Other documentation changes
 
@@ -96,7 +96,7 @@ A push on `master` deploys the site, a release is a separate and manual gesture:
     npx tsx scripts/links.ts --out
     ```
 
-    `weight` fails when a page loads more than 250 kB of gzipped JavaScript (258 kB with its preloaded chunks), `--routes` proves every legacy URL still maps to a page, `--out` that no link, anchor or search result of the export is broken. `npm run start` serves `out/` on port 4816, but `serve` does not reproduce GitHub Pages for `.html` twins and dotted folders: trust the redirect checks above, not the preview.
+    `weight` fails when a page loads more than 250 kB of gzipped JavaScript (260 kB with its preloaded chunks), `--routes` proves every legacy URL still maps to a page, `--out` that no link, anchor or search result of the export is broken. `npm run start` serves `out/` on port 4816, but `serve` does not reproduce GitHub Pages for `.html` twins and dotted folders: trust the redirect checks above, not the preview.
 
 3. **Push to `master`.** The push triggers `.github/workflows/deploy.yml`: `npm ci`, `npm run check`, `npm run build`, upload of `out/`, deploy to GitHub Pages. The custom domain moxon.dev is a setting of the repository (Pages), not a `CNAME` file, so nothing in the repository carries it. Watch the run under Actions; a failed check or build deploys nothing.
 4. **Tag.** Tags are the bare version, without `v`:
