@@ -24,6 +24,9 @@ export interface IconProps {
 
 const ICONS: Record<IconName, LucideIcon> = { "arrow-right": ArrowRightIcon };
 
+// Longest code span, in characters, that is never split across two lines, such as a plate format
+const SHORT_CODE = 16;
+
 /**
  * Draws an icon token of the inline grammar: the Lucide icon sized to the text, hidden from
  * assistive technology, followed by the word that says what it means.
@@ -59,7 +62,7 @@ function Nodes({ nodes, ctx }: NodesProps): ReactNode {
                 return (
                     <code
                         key={index}
-                        className="rounded-chip bg-chip px-1 py-px font-mono text-[0.875em] text-ink"
+                        className={`rounded-chip bg-chip px-1 py-px font-mono text-[0.875em] text-ink${node.value.length <= SHORT_CODE ? " whitespace-nowrap" : ""}`}
                     >
                         {node.value}
                     </code>
