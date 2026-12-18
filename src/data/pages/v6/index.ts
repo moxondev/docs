@@ -10,7 +10,7 @@ export const page: Page = {
         fr: "Bienvenue dans la documentation de l'**API moxon v6**. Cette API fournit une collection complète d'endpoints utilitaires pour les développeurs.",
     },
     banner: true,
-    updated: "2026-12-17",
+    updated: "2026-12-18",
     operations: [{ id: "default", method: "get", path: "/infos", try: true, params: [] }],
     sections: [
         { id: "", blocks: [] },
@@ -546,18 +546,18 @@ export const page: Page = {
                 {
                     type: "callout",
                     kind: "tip",
-                    title: { en: "New in 6.5.0", fr: "Nouveau en 6.5.0" },
+                    title: { en: "New in 6.6.0", fr: "Nouveau en 6.6.0" },
                     body: {
                         en: [
                             {
                                 type: "p",
-                                text: "6.5.0 adds [/contrast](ref:contrast), the WCAG contrast ratio of two colors, and gives every error of v6 a `code`, see [Error Codes](ref:index#error-codes). A `429` of the burst limit now carries the exact wait in `Retry-After` and the quota headers. See the [6.5.0 changelog](ref:changelog/6.5.0).",
+                                text: "6.6.0 adds [/plate](ref:plate), fake or probable licence plates for five countries, in two modes that tell a plate no vehicle can carry from one that may exist. See the [6.6.0 changelog](ref:changelog/6.6.0).",
                             },
                         ],
                         fr: [
                             {
                                 type: "p",
-                                text: "La 6.5.0 ajoute [/contrast](ref:contrast), le ratio de contraste WCAG de deux couleurs, et donne un `code` à chaque erreur de la v6, voir [Codes d'erreur](ref:index#error-codes). Un `429` de la limite de burst porte maintenant l'attente exacte dans `Retry-After` et les en-têtes de quota. Voir le [changelog de la 6.5.0](ref:changelog/6.5.0).",
+                                text: "La 6.6.0 ajoute [/plate](ref:plate), des plaques d'immatriculation fictives ou probables pour cinq pays, en deux modes qui distinguent une plaque qu'aucun véhicule ne peut porter d'une plaque qui peut exister. Voir le [changelog de la 6.6.0](ref:changelog/6.6.0).",
                             },
                         ],
                     },

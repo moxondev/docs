@@ -1450,7 +1450,7 @@ export const NAV: Nav = {
             title: { en: "Getting Started", fr: "Commencer" },
             kind: "index",
             methods: ["get"],
-            updated: "2026-12-17",
+            updated: "2026-12-18",
         },
         infos: {
             title: { en: "API Information", fr: "Informations sur l'API" },
