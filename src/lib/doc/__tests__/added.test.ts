@@ -40,6 +40,7 @@ describe("release that added an endpoint", () => {
 
     test("only the main page of an entry says its release", () => {
         assert.equal(addedIn("contrast"), "6.5.0");
+        assert.equal(addedIn("plate"), "6.6.0");
         assert.equal(addedIn("hash"), "2.0.0");
         assert.equal(addedIn("captcha/verify"), undefined);
         assert.equal(addedIn("changelog/6.5.0"), undefined);
@@ -53,6 +54,10 @@ describe("release that added an endpoint", () => {
         assert.deepEqual(
             addedBy("6.5.0").map((entry) => entry.slug),
             ["contrast"],
+        );
+        assert.deepEqual(
+            addedBy("6.6.0").map((entry) => entry.slug),
+            ["plate"],
         );
         assert.deepEqual(addedBy("5.4.0"), []);
     });
