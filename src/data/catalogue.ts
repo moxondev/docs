@@ -582,6 +582,18 @@ export const CATALOGUE: EndpointMeta[] = [
         added: "0.1.0",
     },
     {
+        slug: "plate",
+        name: "Plate",
+        category: "fakeData",
+        tagline: { en: "Fake licence plates", fr: "Plaques d'immatriculation fictives" },
+        summary: {
+            en: "Generate fake or probable licence plates for France, Germany, Spain, Italy and the UK.",
+            fr: "Générer des plaques d'immatriculation fictives ou probables pour 5 pays (FR, DE, ES, IT, UK).",
+        },
+        since: "v6",
+        added: "6.6.0",
+    },
+    {
         slug: "username",
         name: "Username",
         category: "fakeData",
