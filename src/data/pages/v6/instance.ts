@@ -9,7 +9,7 @@ export const page: Page = {
         en: "`/health` and `/logs` report on the state of an instance of the API rather than offering a utility. They sit at the root, outside any version.",
         fr: "`/health` et `/logs` renseignent sur l'état d'une instance de l'API au lieu d'offrir un utilitaire. Ils sont à la racine, hors de toute version.",
     },
-    updated: "2026-12-17",
+    updated: "2026-12-18",
     operations: [
         { id: "health", method: "get", path: "/health", root: true, try: true, params: [] },
         { id: "logs", method: "get", path: "/logs", root: true, try: false, params: [] },
@@ -431,7 +431,7 @@ export const page: Page = {
                     },
                     rows: [
                         [
-                            "`6.5.0`, `6.5`, `6`",
+                            "`6.6.0`, `6.6`, `6`",
                             {
                                 en: "A release: the exact version, its minor line, its major line",
                                 fr: "Une version : la version exacte, sa ligne mineure, sa ligne majeure",
