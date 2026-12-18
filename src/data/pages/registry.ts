@@ -251,6 +251,7 @@ export const PAGES: Record<Version, Record<string, () => Promise<Page>>> = {
         password: () => import("./v6/password").then((m) => m.page),
         personal: () => import("./v6/personal").then((m) => m.page),
         placeholder: () => import("./v6/placeholder").then((m) => m.page),
+        plate: () => import("./v6/plate").then((m) => m.page),
         playground: () => import("./v6/playground").then((m) => m.page),
         pow: () => import("./v6/pow").then((m) => m.page),
         "pow/verify": () => import("./v6/pow/verify").then((m) => m.page),

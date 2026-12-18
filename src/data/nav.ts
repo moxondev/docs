@@ -1518,6 +1518,15 @@ export const NAV: Nav = {
             methods: ["get"],
             updated: "2026-12-10",
         },
+        plate: {
+            title: {
+                en: "Licence Plate Generation",
+                fr: "Génération de plaques d'immatriculation",
+            },
+            kind: "endpoint",
+            methods: ["get"],
+            updated: "2026-12-18",
+        },
         playground: {
             title: { en: "API Playground", fr: "Playground API" },
             kind: "playground",

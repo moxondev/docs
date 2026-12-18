@@ -252,6 +252,7 @@ export const KINDS: PageIndex = {
         password: { kind: "endpoint" },
         personal: { kind: "endpoint" },
         placeholder: { kind: "endpoint" },
+        plate: { kind: "endpoint" },
         playground: { kind: "playground" },
         pow: { kind: "endpoint" },
         "pow/verify": { kind: "endpoint" },
